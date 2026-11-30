@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Reloj de Pared Mesoamericano Interactivo con Fondo del Cholq'ij y Correlaciones de Calendarios Mayas">
-    <meta name="author" content="Antigravity Coding Assistant">
+    <meta name="author" content="Edwin Alberto Castillo Lepe">
     <meta name="copyright" content="Edwin Alberto Castillo Lepe">
     
     <title>Reloj Ancestral Maya • Cholq'ij K'iche'</title>
@@ -63,7 +63,8 @@
         body {
             background-color: var(--bg-obsidian);
             background-image: 
-                radial-gradient(circle at center, rgba(23, 163, 101, 0.08) 0%, var(--bg-obsidian) 85%);
+                radial-gradient(circle at center, rgba(23, 163, 101, 0.08) 0%, var(--bg-obsidian) 85%),
+                url('assets/images/cholqij_bg.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -198,7 +199,7 @@
             height: 530px;
             max-width: 92vw;
             max-height: 92vw;
-            background: radial-gradient(circle, #172b24 0%, #0b1714 54%, #050807 100%);
+            background: url('assets/images/cholqij_bg.jpg') no-repeat center;
             background-size: cover;
             border: 6px double var(--gold);
             border-radius: 50%;
@@ -709,8 +710,18 @@
             from { transform: scale(0.94); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
-        @media (prefers-reduced-motion: reduce) { .particle { animation: none; } * { scroll-behavior: auto; } }
-        @media (max-width: 576px) { body { padding: 10px; } h1 { font-size: 1.65rem; letter-spacing: 1px; } .clock-outer-ring { width: min(530px, 92vw); height: auto; aspect-ratio: 1; } .control-card { padding: 14px; } }
+    
+        .heritage-note {max-width:850px;margin:12px auto;color:var(--gold-light);font-size:.88rem;line-height:1.5;text-align:center;}
+        .nawal-picture {width:100%;height:100%;object-fit:contain;}
+        .daily-nawal {display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;}
+        .daily-nawal img {width:92px;height:92px;object-fit:contain;}
+        .nawal-gallery {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+        .nawal-gallery img {width:100%;max-width:90px;aspect-ratio:1;object-fit:contain;}
+        .nawal-gallery button {color:var(--gold-light);cursor:pointer;font:inherit;}
+        .fullscreen-button {margin:12px auto;display:block;}
+        .mayan-num-g:hover,.mayan-num-g.active-hour {transform:none;}
+        @media(max-width:576px){h1{font-size:1.65rem;letter-spacing:1px}.nawal-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}body{padding:12px}.clock-outer-ring{max-width:calc(100vw - 30px);max-height:calc(100vw - 30px)}}
+        @media(prefers-reduced-motion:reduce){.particle{animation:none}.rotating-gears-g{transition:none}}
     </style>
 </head>
 <body>
@@ -723,7 +734,8 @@
         <header>
             <h1>Reloj Ancestral Maya</h1>
             <div class="subtitle">Cholq'ij K'iche' • Secuencia de 20 Nawales</div>
-            <p style="max-width:800px;margin:16px auto;color:var(--text-secondary);line-height:1.6">Una interpretación digital contemporánea del legado cultural, astronómico y espiritual de los pueblos mayas. En homenaje a los abuelos, las abuelas y las comunidades que preservan y transmiten estos conocimientos ancestrales.</p>
+            <p class="heritage-note">Un legado de sabiduría ancestral. En reconocimiento a los abuelos, las abuelas, los guías espirituales y las comunidades que mantienen vivo el conocimiento de los pueblos mayas.</p>
+            <button class="codex-trigger-btn fullscreen-button" id="fullscreen-btn">Pantalla completa</button>
         </header>
 
         <main class="workspace-grid">
@@ -843,6 +855,7 @@
                         <span id="system-time-digital" style="font-family:'Outfit', sans-serif; font-size:0.9rem; color:var(--gold-light);">00:00:00</span>
                     </div>
                     
+                    <div class="daily-nawal"><img id="daily-nawal-img" src="assets/images/nawales/imox.png" alt=""><div><div class="date-label">Nawal del día seleccionado</div><div id="daily-nawal-name" class="date-value"></div></div></div>
                     <div class="date-display-row">
                         <div class="date-item">
                             <div class="date-label">Fecha Gregoriana</div>
@@ -866,7 +879,7 @@
                         </div>
                         <div class="date-item" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-around; padding: 12px;">
                             <div style="text-align:left;">
-                                <div class="date-label" style="margin:0;">Fase lunar aproximada</div>
+                                <div class="date-label" style="margin:0;">Fase Lunar Aproximada</div>
                                 <div class="date-value" id="lunar-phase-val" style="font-size:0.9rem; margin-top:2px;">Cargando...</div>
                             </div>
                             <div id="lunar-icon-container" style="font-size: 2rem; filter: drop-shadow(0 0 6px var(--gold-glow));">🌙</div>
@@ -887,7 +900,7 @@
                         
                         <div class="slider-group" id="sliders-container">
                             <div class="slider-label-row">
-                                <span>Ajustar hora local</span>
+                                <span>Ajustar Hora Local</span>
                                 <span id="hour-slider-val">12h</span>
                             </div>
                             <input type="range" class="time-slider" id="hour-slider" min="0" max="23" value="12">
@@ -994,6 +1007,7 @@
                 </section>
 
                 <section class="codex-section">
+                    <div class="nawal-gallery" id="nawal-gallery"></div>
                     <h3 class="codex-subtitle">La Numeración Maya Clásica (Esfera del Reloj)</h3>
                     <p class="codex-p">
                         El reloj análogo superpone el círculo de 12 horas modernas sobre las 20 divisiones astronómicas del Cholq'ij. Los números del 1 al 12 en el reloj se leen de la siguiente manera:
@@ -1058,6 +1072,7 @@
         ];
 
         // Meses Haab'
+        const nawalFiles = ['imox', 'iq', 'aqabal', 'kat', 'kan', 'kame', 'kej', 'qanil', 'toj', 'tzi', 'batz', 'e', 'aj', 'ix', 'tzikin', 'ajmaq', 'noj', 'tijax', 'kawoq', 'ajpu'];
         const haabMonths = [
             "Pop", "Uo", "Zip", "Zotz", "Tzec", "Xul", "Yaxkin", "Mol", "Chen", "Yax", 
             "Zac", "Ceh", "Mac", "Kankin", "Muan", "Pax", "Kayab", "Kumk'u", "Wayeb'"
@@ -1181,9 +1196,7 @@
                 
                 // Brillo circular interactivo transparente
                 lightG.innerHTML = `
-                    <circle cx="0" cy="0" r="20" fill="#10251e" stroke="#b89843" stroke-width="0.8"/>
-                    <text x="0" y="3" text-anchor="middle" fill="#f5e29b" font-size="10" font-family="sans-serif">${tzolkinNawalesKiche[i].name}</text>
-                    <circle cx="0" cy="0" r="22" fill="none" stroke="var(--gold)" stroke-width="2" opacity="0" class="nawal-ring-glow"/>
+                    <circle cx="0" cy="0" r="18" fill="transparent" stroke="var(--gold)" stroke-width="2" opacity="0" class="nawal-ring-glow"/>
                 `;
                 
                 // Al pasar el cursor, activa el tooltip del Nawal
@@ -1215,11 +1228,7 @@
             document.getElementById('tooltip-pronun').textContent = `Posición en Cholq'ij: ${index + 1} de 20`;
             document.getElementById('tooltip-desc').textContent = data.meaning;
             
-            document.getElementById('tooltip-glyph-container').innerHTML = `
-                <div style="width: 32px; height: 32px; border-radius: 50%; background:${data.color}; border: 1.5px solid var(--gold); display: flex; align-items:center; justify-content:center; font-size: 0.72rem; font-weight:900; color:#000;">
-                    ${index + 1}
-                </div>
-            `;
+            document.getElementById('tooltip-glyph-container').innerHTML = `<img class="nawal-picture" src="assets/images/nawales/${nawalFiles[index]}.png" alt="${data.name}">`;
         }
 
         // MATEMÁTICAS ASTRONÓMICAS MAYAS (CON CORRELACIÓN GMT 584,283)
@@ -1293,7 +1302,7 @@
             let lunarIcon = "🌙";
             
             if (finalLunarAge < 1.5) { lunarPhaseName = "Luna Nueva"; lunarIcon = "🌑"; }
-            else if (finalLunarAge < 6.5) { lunarPhaseName = "Luna creciente"; lunarIcon = "🌒"; }
+            else if (finalLunarAge < 6.5) { lunarPhaseName = "Luna Creciente"; lunarIcon = "🌒"; }
             else if (finalLunarAge < 9.0) { lunarPhaseName = "Cuarto Creciente"; lunarIcon = "🌓"; }
             else if (finalLunarAge < 13.5) { lunarPhaseName = "Gibosa Creciente"; lunarIcon = "🌔"; }
             else if (finalLunarAge < 16.0) { lunarPhaseName = "Luna Llena"; lunarIcon = "🌕"; }
@@ -1316,6 +1325,7 @@
 
 
         // ACTUALIZACIÓN DE HORA Y SINCRONIZACIÓN DE MANECILLAS
+        let lastNawalIndex = -1;
         let isTimeMachineMode = false;
         let manualTimeOffset = 0; 
 
@@ -1343,6 +1353,15 @@
 
             // 2. Cálculos astronómicos mayas sincrónicos
             const cMayas = calculateMayanCalendars(now);
+            if (lastNawalIndex !== cMayas.tzolkinIndex) {
+                lastNawalIndex = cMayas.tzolkinIndex;
+                const daily = document.getElementById('daily-nawal-img');
+                daily.src = `assets/images/nawales/${nawalFiles[lastNawalIndex]}.png`;
+                daily.alt = tzolkinNawalesKiche[lastNawalIndex].name;
+                document.getElementById('daily-nawal-name').textContent = cMayas.tzolkin;
+                displayNawalTooltip(lastNawalIndex);
+            }
+            document.getElementById('daily-nawal-name').textContent = cMayas.tzolkin;
             
             document.getElementById('longcount-date-val').textContent = cMayas.longCount;
             document.getElementById('tzolkin-date-val').textContent = cMayas.tzolkin;
@@ -1668,6 +1687,12 @@
         function openModal() {
             codexModal.classList.add('open');
             renderCodexNumbers();
+            const gallery = document.getElementById('nawal-gallery');
+            if (!gallery.children.length) tzolkinNawalesKiche.forEach((n,i)=>{
+                const b=document.createElement('button'); b.type='button'; b.className='codex-num-card';
+                b.innerHTML=`<img loading="lazy" src="assets/images/nawales/${nawalFiles[i]}.png" alt=""><strong>${n.name}</strong>`;
+                b.addEventListener('click',()=>{displayNawalTooltip(i);closeModal();});gallery.appendChild(b);
+            });
             playDrumRitualNote(110, 0.15); 
         }
 
@@ -1709,7 +1734,11 @@
             tickClock();
             
             // Cargar por defecto la descripción del número 1 (Jun)
-            displayHourTooltip(1);
+            document.getElementById('fullscreen-btn').addEventListener('click', async ()=>{
+                try { if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch(e) { alert('La pantalla completa no está disponible en este navegador.'); }
+            });
+            document.addEventListener('fullscreenchange',()=>{document.getElementById('fullscreen-btn').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa';});
+            document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
         });
     </script>
 </body>
