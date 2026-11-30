@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reloj de Pared Mesoamericano Interactivo con Fondo del Cholq'ij y Correlaciones de Calendarios Mayas">
+    <meta name="author" content="Antigravity Coding Assistant">
+    <meta name="copyright" content="Edwin Alberto Castillo Lepe">
+    
+    <title>Reloj Ancestral Maya • Cholq'ij K'iche'</title>
+    
+    <!-- Google Fonts para tipografía premium y mística -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-obsidian: #040406;
+            --bg-accent: #0b0a0f;
+            --card-bg: rgba(8, 8, 12, 0.92);
+            --gold: #d4af37;
+            --gold-light: #f5e29b;
+            --gold-dark: #a88316;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --jade: #17a365;
+            --jade-light: #2ce08a;
+            --jade-dark: #0d5c3a;
+            --jade-glow: rgba(23, 163, 101, 0.45);
+            --text-primary: #f5f5fa;
+            --text-secondary: #a0a0b8;
+            --text-muted: #5e5e78;
+            --border-color: #201f2e;
+            --amber: #ff8c00;
+            --amber-glow: rgba(255, 140, 0, 0.4);
+            
+            /* Colores Direccionales K'iche' */
+            --color-rojo: #ff4d4d;      /* Oriente (Iniciación / Fuego) */
+            --color-blanco: #ffffff;    /* Norte (Sabiduría / Aire) */
+            --color-negro: #70708a;     /* Poniente (Transformación / Tierra) */
+            --color-amarillo: #ffcc00;  /* Sur (Cosecha / Agua) */
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-track {
+            background: var(--bg-obsidian);
+        }
+        body::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        body::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            background-image: 
+                radial-gradient(circle at center, rgba(23, 163, 101, 0.08) 0%, var(--bg-obsidian) 85%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Humo de Copal Ritual */
+        .ambient-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -50px;
+            background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, rgba(23,163,101,0.04) 50%, rgba(0,0,0,0) 100%);
+            border-radius: 50%;
+            filter: blur(10px);
+            animation: riseAndFade 16s linear infinite;
+        }
+
+        @keyframes riseAndFade {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.6);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.65;
+            }
+            50% {
+                transform: translateY(-50vh) translateX(45px) scale(1.3);
+            }
+            85% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(-15px) scale(1.9);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1250px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--gold);
+            font-size: 2.6rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin: 0 0 5px 0;
+            text-shadow: 0 3px 20px var(--gold-glow);
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            text-shadow: 0 0 8px var(--gold-glow);
+        }
+
+        .subtitle::before, .subtitle::after {
+            content: '';
+            display: inline-block;
+            width: 35px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Layout Principal */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 35px;
+            width: 100%;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 992px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* Contenedor del Reloj Análogo */
+        .clock-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .clock-outer-ring {
+            width: 530px;
+            height: 530px;
+            max-width: 92vw;
+            max-height: 92vw;
+            background: radial-gradient(circle, #172b24 0%, #0b1714 54%, #050807 100%);
+            background-size: cover;
+            border: 6px double var(--gold);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 
+                0 25px 80px rgba(0,0,0,0.95),
+                inset 0 0 50px rgba(0,0,0,0.85),
+                0 0 25px var(--gold-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: box-shadow 0.5s ease, border-color 0.5s ease;
+            overflow: hidden;
+        }
+
+        .clock-outer-ring.time-machine-active {
+            border-color: var(--amber);
+            box-shadow: 
+                0 25px 80px rgba(0,0,0,0.95),
+                inset 0 0 50px rgba(0,0,0,0.85),
+                0 0 35px var(--amber-glow);
+        }
+
+        .clock-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            z-index: 2;
+        }
+
+        /* Paneles de Controles */
+        .panel-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .control-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+            backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .control-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+            opacity: 0.8;
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 0 12px 0;
+            text-transform: uppercase;
+            border-bottom: 1px dashed rgba(212,175,55,0.25);
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Grid de Calendarios */
+        .date-display-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .date-item {
+            background: rgba(4,4,6,0.8);
+            border: 1px solid rgba(212,175,55,0.12);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .date-label {
+            font-size: 0.68rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .date-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .longcount-box {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(212,175,55,0.06) 0%, rgba(23,163,101,0.06) 100%);
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+
+        .longcount-val {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-top: 2px;
+            text-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        /* Botón de la Máquina del Tiempo */
+        .time-machine-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mode-toggle-btn {
+            background: linear-gradient(135deg, #2b1f06 0%, #150f03 100%);
+            color: var(--text-primary);
+            border: 1px solid var(--gold-dark);
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+        }
+
+        .mode-toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+            background: linear-gradient(135deg, var(--gold-dark) 0%, #2b1f06 100%);
+        }
+
+        .mode-toggle-btn.active {
+            background: linear-gradient(135deg, var(--amber) 0%, #995400 100%);
+            border-color: var(--amber);
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 5px;
+            opacity: 0.4;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .slider-group.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .slider-label-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .time-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 5px;
+            border-radius: 3px;
+            background: #191822;
+            outline: none;
+        }
+
+        .time-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            box-shadow: 0 0 6px var(--gold-glow);
+        }
+
+        .time-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: var(--gold-light);
+        }
+
+        /* Botones de Audio */
+        .audio-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .audio-btn {
+            flex: 1;
+            background: rgba(8, 8, 12, 0.85);
+            border: 1px solid rgba(212,175,55,0.18);
+            color: var(--text-secondary);
+            border-radius: 10px;
+            padding: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .audio-btn:hover {
+            border-color: var(--gold);
+            color: var(--text-primary);
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .audio-btn.active {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: #000;
+            border-color: var(--gold);
+            font-weight: 700;
+            box-shadow: 0 4px 12px var(--gold-glow);
+        }
+
+        .audio-icon {
+            font-size: 1.15rem;
+        }
+
+        /* Tooltip Informativo */
+        .tooltip-card {
+            background: linear-gradient(135deg, #110e05 0%, #030201 100%);
+            border: 1px solid var(--gold-dark);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.85), inset 0 0 12px rgba(212,175,55,0.12);
+        }
+
+        .number-info-box {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .num-glyph-display {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(4,4,6,0.92);
+            box-shadow: inset 0 0 8px var(--gold-glow);
+        }
+
+        .num-detail-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex: 1;
+        }
+
+        .num-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .num-pronunciation {
+            font-size: 0.8rem;
+            color: var(--gold-light);
+            font-style: italic;
+            margin: 0;
+        }
+
+        .num-meaning {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin: 4px 0 0 0;
+            line-height: 1.35;
+        }
+
+        /* Botón de Modal */
+        .codex-trigger-btn {
+            background: linear-gradient(135deg, rgba(212,175,55,0.12) 0%, rgba(212,175,55,0.02) 100%);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            border-radius: 10px;
+            padding: 10px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        .codex-trigger-btn:hover {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: #000;
+            box-shadow: 0 6px 18px var(--gold-glow);
+        }
+
+        /* Ventana Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(3, 3, 5, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: radial-gradient(circle at top, #141108 0%, #060503 80%, #000000 100%);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 720px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9), 0 0 15px var(--gold-glow);
+            position: relative;
+            animation: scaleIn 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            overflow: hidden;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+            z-index: 10;
+        }
+
+        .modal-close-btn:hover {
+            color: var(--gold);
+        }
+
+        .modal-header-line {
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+            width: 100%;
+        }
+
+        .modal-body {
+            padding: 30px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.65rem;
+            color: var(--gold);
+            margin: 0 0 15px 0;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px var(--gold-glow);
+        }
+
+        .codex-section {
+            margin-bottom: 22px;
+        }
+
+        .codex-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            border-left: 3px solid var(--gold);
+            padding-left: 8px;
+            margin: 0 0 8px 0;
+        }
+
+        .codex-p {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin: 0 0 12px 0;
+            text-align: justify;
+        }
+
+        .codex-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 576px) {
+            .codex-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .codex-num-card {
+            background: rgba(14,12,8,0.6);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .codex-num-val {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .codex-num-svg {
+            width: 45px;
+            height: 30px;
+        }
+
+        .codex-num-name {
+            font-size: 0.7rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* SVG interactivos del reloj */
+        .mayan-num-g {
+            cursor: pointer;
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .mayan-num-g:hover {
+            filter: drop-shadow(0px 0px 8px var(--gold-light));
+            transform: scale(1.1);
+        }
+
+        .mayan-num-g.active-hour {
+            filter: drop-shadow(0px 0px 10px var(--jade-light)) drop-shadow(0px 0px 3px var(--jade)) !important;
+            transform: scale(1.05);
+        }
+
+        /* Estilo de los engranajes/anillos giratorios decorativos */
+        .rotating-gears-g {
+            transition: transform 0.1s linear;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-align: center;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.94); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) { .particle { animation: none; } * { scroll-behavior: auto; } }
+        @media (max-width: 576px) { body { padding: 10px; } h1 { font-size: 1.65rem; letter-spacing: 1px; } .clock-outer-ring { width: min(530px, 92vw); height: auto; aspect-ratio: 1; } .control-card { padding: 14px; } }
+    </style>
+</head>
+<body>
+
+    <!-- Partículas flotantes de Copal -->
+    <div class="ambient-particles" id="particles-container"></div>
+
+    <div class="container">
+        
+        <header>
+            <h1>Reloj Ancestral Maya</h1>
+            <div class="subtitle">Cholq'ij K'iche' • Secuencia de 20 Nawales</div>
+            <p style="max-width:800px;margin:16px auto;color:var(--text-secondary);line-height:1.6">Una interpretación digital contemporánea del legado cultural, astronómico y espiritual de los pueblos mayas. En homenaje a los abuelos, las abuelas y las comunidades que preservan y transmiten estos conocimientos ancestrales.</p>
+        </header>
+
+        <main class="workspace-grid">
+            
+            <!-- Sección del Reloj de Pared Análogo -->
+            <section class="clock-wrapper">
+                <div class="clock-outer-ring" id="clock-ring">
+                    <svg class="clock-svg" id="mayan-clock-svg" viewBox="0 0 600 600">
+                        <defs>
+                            <!-- Sombras y Resplandores -->
+                            <filter id="glow-gold" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="6" result="blur"/>
+                                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                            </filter>
+                            <filter id="drop-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                                <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.9"/>
+                            </filter>
+                            
+                            <!-- Degradados Metálicos -->
+                            <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff6d5"/>
+                                <stop offset="35%" stop-color="#f5c742"/>
+                                <stop offset="70%" stop-color="#bc921f"/>
+                                <stop offset="100%" stop-color="#705206"/>
+                            </linearGradient>
+
+                            <linearGradient id="jade-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#34f29a"/>
+                                <stop offset="50%" stop-color="#14a362"/>
+                                <stop offset="100%" stop-color="#064f2e"/>
+                            </linearGradient>
+
+                            <!-- Filtro de oscurecimiento radial sutil para mejorar la legibilidad sobre la imagen de fondo -->
+                            <radialGradient id="vignette-overlay" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#000000" stop-opacity="0.05"/>
+                                <stop offset="68%" stop-color="#000000" stop-opacity="0.25"/>
+                                <stop offset="85%" stop-color="#000000" stop-opacity="0.6"/>
+                                <stop offset="100%" stop-color="#000000" stop-opacity="0.82"/>
+                            </radialGradient>
+
+                            <!-- Semilla/Caracol Maya (Cero) -->
+                            <g id="shell-glyph">
+                                <ellipse cx="0" cy="0" rx="13" ry="9" fill="url(#gold-grad)" filter="url(#drop-shadow)"/>
+                                <path d="M -13,0 C -13,-6 -6,-8 0,-8 C 6,-8 13,-6 13,0 C 13,6 6,8 0,8 C -6,8 -13,6 -13,0 Z" fill="none" stroke="#231702" stroke-width="1.2"/>
+                                <path d="M -8,0 C -4,-3 4,-3 8,0 M -7,2 C -3.5,-0.5 3.5,-0.5 7,2 M -5,4 C -2.5,1.5 2.5,1.5 5,4" fill="none" stroke="#231702" stroke-width="0.9"/>
+                            </g>
+                        </defs>
+
+                        <!-- Filtro radial de vignette para atenuar levemente la imagen y hacer legibles manecillas/números -->
+                        <circle cx="300" cy="300" r="294" fill="url(#vignette-overlay)"/>
+                        
+                        <!-- Borde tallado circular decorativo sobre el fondo -->
+                        <circle cx="300" cy="300" r="290" fill="none" stroke="url(#gold-grad)" stroke-width="3" filter="url(#drop-shadow)"/>
+                        <circle cx="300" cy="300" r="252" fill="none" stroke="url(#gold-grad)" stroke-width="1.5" opacity="0.35"/>
+                        
+                        <!-- Anillo astrolabio giratorio decorativo -->
+                        <g id="astrolabe-ring-g">
+                            <circle cx="300" cy="300" r="162" fill="none" stroke="url(#gold-grad)" stroke-width="2.5" stroke-dasharray="2 12" opacity="0.65" filter="url(#glow-gold)"/>
+                            <circle cx="300" cy="300" r="158" fill="none" stroke="url(#gold-grad)" stroke-width="0.8" opacity="0.35"/>
+                            <circle cx="300" cy="300" r="166" fill="none" stroke="url(#gold-grad)" stroke-width="0.6" opacity="0.25"/>
+                        </g>
+
+                        <!-- Anillo de luces de Nawales (Brilla dinámicamente sobre el Nawal activo del día actual) -->
+                        <g id="nawales-lights-g"></g>
+
+                        <!-- Grupo para la Esfera de Horas Análogas en Números Mayas (Renderizados con JS) -->
+                        <g id="mayan-hours-g"></g>
+
+                        <!-- Centro del Reloj: Kinich Ahau / Perno tallado -->
+                        <g id="hub-g" filter="url(#drop-shadow)">
+                            <circle cx="300" cy="300" r="24" fill="url(#gold-grad)"/>
+                            <circle cx="300" cy="300" r="20" fill="#150f04"/>
+                            <circle cx="300" cy="300" r="15" fill="none" stroke="url(#gold-grad)" stroke-width="1.2"/>
+                            <!-- Flor/Estrella central de 4 pétalos (Símbolo Lamat/Sol) -->
+                            <path d="M 300 288 L 303 297 L 312 300 L 303 303 L 300 312 L 297 303 L 288 300 L 297 297 Z" fill="url(#gold-grad)"/>
+                        </g>
+
+                        <!-- Manecillas del Reloj Análogo (Jade y Oro Sagrado) -->
+                        <!-- 1. Aguja de las Horas (Lanza Ceremonial de Pedernal y Jade) -->
+                        <g id="hour-hand-g" transform="translate(300, 300)">
+                            <path d="M -4.5,18 L -1.8,-95 C -1.8,-95 -7,-100 -9,-110 C -11,-120 0,-138 0,-138 C 0,-138 11,-120 9,-110 C 7,-100 1.8,-95 1.8,-95 L 4.5,18 Z" fill="url(#gold-grad)" filter="url(#drop-shadow)"/>
+                            <!-- Núcleo de Jade incrustado -->
+                            <path d="M -1.8,-105 C -3.5,-110 0,-128 0,-128 C 0,-128 3.5,-110 1.8,-105 Z" fill="url(#jade-grad)"/>
+                            <!-- Perno -->
+                            <circle cx="0" cy="0" r="5" fill="#1c1202" stroke="url(#gold-grad)" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- 2. Aguja de los Minutos (Kukulkán - La Serpiente Emplumada) -->
+                        <g id="minute-hand-g" transform="translate(300, 300)">
+                            <!-- Serpiente sagrada ondulante tallada en metal y jade -->
+                            <path d="M -2.5,15 Q -10,-25 0,-50 Q 10,-75 0,-100 Q -9,-125 0,-155 C 0,-155 -8,-160 -4,-174 C 0,-188 4,-188 8,-174 C 4,-160 -4,-155 -4,-155 Z" fill="none" stroke="url(#gold-grad)" stroke-width="5" stroke-linecap="round" filter="url(#drop-shadow)"/>
+                            <path d="M 0,-155 Q -9,-125 0,-100 Q 10,-75 0,-50 Q -10,-25 -2.5,15" fill="none" stroke="url(#jade-grad)" stroke-width="2" opacity="0.85"/>
+                            <circle cx="2" cy="-180" r="1.2" fill="#fff" filter="url(#glow-gold)"/>
+                            <circle cx="0" cy="0" r="4" fill="#1c1202" stroke="url(#gold-grad)" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- 3. Aguja de los Segundos (Hilo de Oro con Puntero de Jade Imperial) -->
+                        <g id="second-hand-g" transform="translate(300, 300)">
+                            <line x1="0" y1="20" x2="0" y2="-200" stroke="url(#gold-grad)" stroke-width="1.2" filter="url(#drop-shadow)"/>
+                            <!-- Elemento de Jade en la punta -->
+                            <circle cx="0" cy="-200" r="4.5" fill="var(--jade-light)" filter="url(#glow-gold)"/>
+                            <circle cx="0" cy="-200" r="2.2" fill="#ffffff"/>
+                            <!-- Contrapeso circular en la cola -->
+                            <circle cx="0" cy="16" r="4.5" fill="url(#gold-grad)"/>
+                        </g>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Sección de Paneles con Cálculos e Interacción -->
+            <section class="panel-container">
+                
+                <!-- Tarjeta: Fecha Actual y Sincronizaciones Mayas -->
+                <article class="control-card">
+                    <div class="card-title">
+                        <span>Sincronía Sagrada</span>
+                        <span id="system-time-digital" style="font-family:'Outfit', sans-serif; font-size:0.9rem; color:var(--gold-light);">00:00:00</span>
+                    </div>
+                    
+                    <div class="date-display-row">
+                        <div class="date-item">
+                            <div class="date-label">Fecha Gregoriana</div>
+                            <div class="date-value" id="gregorian-date-val">-</div>
+                        </div>
+                        <div class="date-item">
+                            <div class="date-label">Cholq'ij (Tzolk'in)</div>
+                            <div class="date-value" id="tzolkin-date-val" style="color:var(--gold-light);">-</div>
+                        </div>
+                        <div class="date-item">
+                            <div class="date-label">Calendario Solar (Haab')</div>
+                            <div class="date-value" id="haab-date-val" style="color:var(--jade-light);">-</div>
+                        </div>
+                        <div class="date-item">
+                            <div class="date-label">Señor de la Noche</div>
+                            <div class="date-value" id="lord-night-val" style="color:#e06666;">-</div>
+                        </div>
+                        <div class="date-item longcount-box">
+                            <div class="date-label">Cuenta Larga Maya (Correlación GMT 584283)</div>
+                            <div class="longcount-val" id="longcount-date-val">-</div>
+                        </div>
+                        <div class="date-item" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-around; padding: 12px;">
+                            <div style="text-align:left;">
+                                <div class="date-label" style="margin:0;">Fase lunar aproximada</div>
+                                <div class="date-value" id="lunar-phase-val" style="font-size:0.9rem; margin-top:2px;">Cargando...</div>
+                            </div>
+                            <div id="lunar-icon-container" style="font-size: 2rem; filter: drop-shadow(0 0 6px var(--gold-glow));">🌙</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta: Máquina del Tiempo (Controles) -->
+                <article class="control-card">
+                    <div class="card-title">
+                        <span>Alineación Astronómica</span>
+                    </div>
+                    
+                    <div class="time-machine-controls">
+                        <button class="mode-toggle-btn" id="time-mode-btn">
+                            <span id="mode-icon">⏳</span> <span id="mode-text">Activar Máquina del Tiempo</span>
+                        </button>
+                        
+                        <div class="slider-group" id="sliders-container">
+                            <div class="slider-label-row">
+                                <span>Ajustar hora local</span>
+                                <span id="hour-slider-val">12h</span>
+                            </div>
+                            <input type="range" class="time-slider" id="hour-slider" min="0" max="23" value="12">
+                            
+                            <div class="slider-label-row" style="margin-top:5px;">
+                                <span>Ajustar Minutos</span>
+                                <span id="minute-slider-val">00m</span>
+                            </div>
+                            <input type="range" class="time-slider" id="minute-slider" min="0" max="59" value="0">
+
+                            <div class="slider-label-row" style="margin-top:5px;">
+                                <span>Desfase de Días Terrestres</span>
+                                <span id="day-slider-val">Hoy</span>
+                            </div>
+                            <input type="range" class="time-slider" id="day-slider" min="-365" max="365" value="0">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta: Detalle del Número / Códice Rápido -->
+                <article class="control-card tooltip-card" id="tooltip-box">
+                    <div class="number-info-box">
+                        <div class="num-glyph-display" id="tooltip-glyph-container">
+                            <svg viewBox="-15 -15 30 30" class="codex-num-svg">
+                                <circle cx="0" cy="0" r="4.5" fill="url(#gold-grad)"/>
+                            </svg>
+                        </div>
+                        <div class="num-detail-text">
+                            <h3 class="num-title" id="tooltip-title">Jun (Uno)</h3>
+                            <p class="num-pronunciation" id="tooltip-pronun">Pronunciación: Jun</p>
+                            <p class="num-meaning" id="tooltip-desc">Un solo punto. Representa el inicio de la creación, la unidad cósmica y el origen del pensamiento divino.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Sonidos Ceremoniales Procedurales -->
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <article class="control-card" style="padding: 15px 22px;">
+                        <div class="card-title" style="margin-bottom:8px; font-size: 0.92rem;">Resonancia Sagrada</div>
+                        <div class="audio-controls">
+                            <button class="audio-btn" id="btn-audio-forest">
+                                <span class="audio-icon">🍃</span>
+                                <span>Selva</span>
+                            </button>
+                            <button class="audio-btn" id="btn-audio-flute">
+                                <span class="audio-icon">🪈</span>
+                                <span>Flauta</span>
+                            </button>
+                            <button class="audio-btn" id="btn-audio-drum">
+                                <span class="audio-icon">🥁</span>
+                                <span>Tambor</span>
+                            </button>
+                        </div>
+                    </article>
+                    
+                    <button class="codex-trigger-btn" id="open-codex-btn">📖 Descifrar Códice y Nawales</button>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            Cholq'ij Maya K'iche' • Basado en el Lienzo Sagrado Edwin Alberto Castillo Lepe • <a href="#" id="open-codex-btn-footer">Ver Códice</a>
+        </footer>
+    </div>
+
+    <!-- MODAL: CÓDICE Y NAWALES -->
+    <div class="modal-overlay" id="codex-modal">
+        <div class="modal-box">
+            <div class="modal-header-line"></div>
+            <button class="modal-close-btn" id="close-codex-btn">&times;</button>
+            <div class="modal-body">
+                <h2 class="modal-title">Códice de Astronomía y Tiempo K'iche'</h2>
+                
+                <section class="codex-section">
+                    <h3 class="codex-subtitle">La Secuencia Sagrada de los 20 Nawales</h3>
+                    <p class="codex-p">
+                        El <strong>Cholq'ij (Tzolk'in)</strong> es el calendario sagrado de 260 días. Guía la espiritualidad, la salud, la agricultura y el equilibrio comunitario del pueblo Maya. 
+                        Este ciclo combina 13 números cósmicos con 20 Nawales (fuerzas de la naturaleza). En K'iche', los Nawales siguen la secuencia:
+                    </p>
+                    <p class="codex-p" style="font-size:0.82rem; background:rgba(212,175,55,0.06); padding:10px; border-radius:8px; border:1px solid rgba(212,175,55,0.15);">
+                        1. <strong>Imox:</strong> Agua primordial, origen.<br>
+                        2. <strong>Iq':</strong> Viento, espíritu, aliento de vida.<br>
+                        3. <strong>Aq'ab'al:</strong> Amanecer, renovación, luz y sombra.<br>
+                        4. <strong>K'at:</strong> Red sagrada, abundancia, unidad.<br>
+                        5. <strong>Kan:</strong> Serpiente emplumada, energía, sabiduría.<br>
+                        6. <strong>Kame:</strong> Muerte, transmutación, ancestros, renacer.<br>
+                        7. <strong>Kej:</strong> Venado, los cuatro rumbos, liderazgo.<br>
+                        8. <strong>Q'anil:</strong> Semilla de vida, germinación, fertilidad.<br>
+                        9. <strong>Toj:</strong> Ofrenda, pago energético, fuego sagrado.<br>
+                        10. <strong>Tz'i':</strong> Justicia cósmica, ley espiritual, el perro guía.<br>
+                        11. <strong>B'atz':</strong> El hilo del tiempo, el tejedor del destino, el mono.<br>
+                        12. <strong>E:</strong> El camino de la vida, el viaje físico y espiritual.<br>
+                        13. <strong>Aj:</strong> Caña sagrada, el hogar, la ética, las columnas.<br>
+                        14. <strong>I'x:</strong> Espíritu del jaguar, la Madre Tierra, los altares.<br>
+                        15. <strong>Tz'ikin:</strong> Águila, visión sagrada, abundancia, mensajero.<br>
+                        16. <strong>Ajmaq:</strong> Pecado y perdón, los ancestros, la introspección.<br>
+                        17. <strong>No'j:</strong> Sabiduría, conocimiento, ideas y ciencia.<br>
+                        18. <strong>Tijax:</strong> Cuchillo de obsidiana, corte energético, sanación.<br>
+                        19. <strong>Kawoq:</strong> Tormenta cósmica, familia, comunidad, cobijo.<br>
+                        20. <strong>Ajpu':</strong> Cazador cósmico, el sol sagrado, la completitud cósmica.
+                    </p>
+                </section>
+
+                <section class="codex-section">
+                    <h3 class="codex-subtitle">La Numeración Maya Clásica (Esfera del Reloj)</h3>
+                    <p class="codex-p">
+                        El reloj análogo superpone el círculo de 12 horas modernas sobre las 20 divisiones astronómicas del Cholq'ij. Los números del 1 al 12 en el reloj se leen de la siguiente manera:
+                    </p>
+                    
+                    <div class="codex-grid" id="codex-nums-grid">
+                        <!-- Generado por JS -->
+                    </div>
+                </section>
+
+                <section class="codex-section">
+                    <h3 class="codex-subtitle">Señores de la Noche y Ciclo Lunar</h3>
+                    <p class="codex-p">
+                        El engranaje astronómico también sincroniza el **Señor de la Noche** (un ciclo de 9 deidades ctónicas que gobiernan las horas nocturnas) y la **Fase Lunar**, reflejando la completitud de la observación astronómica mesoamericana.
+                    </p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS de la Lógica y Síntesis de Audio -->
+    <script>
+        // Datos de la numeración maya y cosmología
+        const mayanNumeralsData = {
+            1: { name: "Jun", pronun: "Jun", meaning: "Un solo punto. Representa el inicio de la creación, la unidad cósmica y el origen del pensamiento divino." },
+            2: { name: "Ka'ab", pronun: "Káab", meaning: "Dos puntos. Representa la dualidad sagrada: día/noche, sol/luna, hombre/mujer y el equilibrio cósmico." },
+            3: { name: "Ox", pronun: "Ósh", meaning: "Tres puntos. Simboliza la trilogía del hogar (las tres piedras del fuego sagrado) y el crecimiento constante." },
+            4: { name: "Kan", pronun: "Kán", meaning: "Cuatro puntos. Los cuatro pilares que sostienen el cielo, las cuatro esquinas del universo y rumbos de la Madre Tierra." },
+            5: { name: "Ho'", pronun: "Jóo", meaning: "Una barra horizontal. Representa la mano del hombre, el trabajo, el equilibrio y la fuerza de la tierra." },
+            6: { name: "Wa'ak", pronun: "Wáak", meaning: "Un punto sobre una barra. Simboliza el fluir del agua de lluvia, los valles fecundos y el equilibrio terrenal." },
+            7: { name: "Wu'uk", pronun: "Wúuk", meaning: "Dos puntos sobre una barra. Número sagrado del orden celestial, la pirámide astronómica y el arco iris." },
+            8: { name: "Waxak", pronun: "Washák", meaning: "Tres puntos sobre una barra. Representa la abundancia material, el infinito del cosmos y la sabiduría de los abuelos." },
+            9: { name: "Bolon", pronun: "Bolón", meaning: "Cuatro puntos sobre una barra. Asociado a los nueve señores del tiempo nocturno y la creación en la matriz cósmica." },
+            10: { name: "Lajun", pronun: "Lajún", meaning: "Dos barras superpuestas. Las dos manos unidas, la ley cósmica divina, la justicia y la dualidad del esfuerzo." },
+            11: { name: "Buluk", pronun: "Bulúk", meaning: "Un punto sobre dos barras. Representa la renovación de los ciclos de la vida, el fluir y la ascensión energética." },
+            12: { name: "Ka'lajun", pronun: "Kálajún", meaning: "Dos puntos sobre dos barras. Símbolo de la máxima armonía cósmica celestial, el año y el movimiento astral." }
+        };
+
+        // Secuencia Ceremonial de los 20 Nawales K'iche' (según la rueda del fondo de la imagen)
+        // El orden empieza arriba con Imox (1) y sigue en sentido horario
+        const tzolkinNawalesKiche = [
+            { name: "Imox", color: "var(--color-rojo)", meaning: "Agua primordial, el lado izquierdo del cerebro, emociones, el origen." },
+            { name: "Iq'", color: "var(--color-blanco)", meaning: "Viento, espíritu, aliento de vida, purificación del aire." },
+            { name: "Aq'ab'al", color: "var(--color-negro)", meaning: "Amanecer, la luz y la oscuridad, renovación, juventud." },
+            { name: "K'at", color: "var(--color-amarillo)", meaning: "La red sagrada, unidad familiar, ataduras, recolección de abundancia." },
+            { name: "Kan", color: "var(--color-rojo)", meaning: "La serpiente emplumada, energía vital, justicia, paz cósmica." },
+            { name: "Kame", color: "var(--color-blanco)", meaning: "La muerte protectora, renacimiento, transmutación, conexión con los abuelos." },
+            { name: "Kej", color: "var(--color-negro)", meaning: "El venado sagrado, fuerza, equilibrio, autoridad de los cuatro rumbos." },
+            { name: "Q'anil", color: "var(--color-amarillo)", meaning: "La semilla de vida, fertilidad, germinación de ideas y proyectos." },
+            { name: "Toj", color: "var(--color-rojo)", meaning: "La ofrenda, pago energético, el fuego sagrado de la vida, perdón." },
+            { name: "Tz'i'", color: "var(--color-blanco)", meaning: "Justicia terrenal y divina, orden, la fidelidad del perro guía espiritual." },
+            { name: "B'atz'", color: "var(--color-negro)", meaning: "El hilo del tiempo, el tejedor del destino humano, la creatividad artística, el mono." },
+            { name: "E", color: "var(--color-amarillo)", meaning: "El camino, viajes físicos e iniciáticos, el guía, la generosidad." },
+            { name: "Aj", color: "var(--color-rojo)", meaning: "Caña sagrada, el hogar terrestre, la ética humana, las columnas cósmicas." },
+            { name: "I'x", color: "var(--color-negro)", meaning: "El jaguar espiritual, la Madre Tierra, los altares sagrados, la fuerza femenina." }, // Nota: I'x está implícito en la posición 14
+            { name: "Tz'ikin", color: "var(--color-negro)", meaning: "El águila, visión sagrada, la abundancia material, el mensajero al cielo." }, // Nota: En la imagen 14 y 15 comparten/representan transiciones
+            { name: "Ajmaq", color: "var(--color-amarillo)", meaning: "Pecado, perdón, purificación del alma de los ancestros, paciencia." },
+            { name: "No'j", color: "var(--color-rojo)", meaning: "Sabiduría, conocimiento intelectual, ciencia de los astros, mente clara." },
+            { name: "Tijax", color: "var(--color-blanco)", meaning: "El cuchillo de obsidiana, corte de energías negativas, sanación física." },
+            { name: "Kawoq", color: "var(--color-negro)", meaning: "La tormenta divina, la familia, la comunidad, el amparo, la fertilidad." },
+            { name: "Ajpu'", color: "var(--color-amarillo)", meaning: "El cazador cósmico, el sol sagrado, la completitud divina, victoria." }
+        ];
+
+        // Meses Haab'
+        const haabMonths = [
+            "Pop", "Uo", "Zip", "Zotz", "Tzec", "Xul", "Yaxkin", "Mol", "Chen", "Yax", 
+            "Zac", "Ceh", "Mac", "Kankin", "Muan", "Pax", "Kayab", "Kumk'u", "Wayeb'"
+        ];
+
+        // Deidades de los 9 Señores de la Noche (Ciclo G)
+        const lordsOfNight = [
+            "G1: Hun Nal Ye (Dios del Maíz)",
+            "G2: Dios L (Señor del Comercio)",
+            "G3: Dios del Agua y los Arroyos",
+            "G4: K'inich Ahau (Sol del Inframundo)",
+            "G5: Dios del Relámpago y la Tierra",
+            "G6: Dios C (Estrella de lo Sagrado)",
+            "G7: Dios del Viento del Inframundo",
+            "G8: Jaguar de la Guerra Cósmica",
+            "G9: Chac (Señor de la Tormenta)"
+        ];
+
+        // Partículas flotantes de Copal
+        function createAmbientParticles() {
+            const container = document.getElementById('particles-container');
+            container.innerHTML = '';
+            const particleCount = 20;
+            
+            for(let i=0; i<particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 90 + 30;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 12 + 10}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Renderizador de Números Mayas SVG (Para las horas)
+        function generateMayanNumeralSVG(num, color = "url(#gold-grad)") {
+            if (num === 0) {
+                return `<use href="#shell-glyph" x="0" y="0"/>`;
+            }
+
+            let svgContent = `<g filter="url(#drop-shadow)">`;
+            const barHeight = 5;
+            const barWidth = 26;
+            const barSpacing = 4;
+            const dotRadius = 4;
+            const dotSpacing = 9;
+
+            const bars = Math.floor(num / 5);
+            const dots = num % 5;
+
+            let currentY = 10;
+            
+            for (let i = 0; i < bars; i++) {
+                svgContent += `<rect x="-13" y="${currentY - barHeight}" width="${barWidth}" height="${barHeight}" rx="1.5" fill="${color}"/>`;
+                currentY -= (barHeight + barSpacing);
+            }
+
+            if (dots > 0) {
+                const startX = -((dots - 1) * dotSpacing) / 2;
+                const dotsY = currentY - dotRadius - 1;
+                
+                for (let j = 0; j < dots; j++) {
+                    const cx = startX + j * dotSpacing;
+                    svgContent += `<circle cx="${cx}" cy="${dotsY}" r="${dotRadius}" fill="${color}"/>`;
+                }
+            }
+
+            svgContent += `</g>`;
+            return svgContent;
+        }
+
+        // Renderizar la Esfera del Reloj Análogo (12 horas y 20 círculos de Nawales interactivos en el fondo)
+        function renderClockFace() {
+            const hoursGroup = document.getElementById('mayan-hours-g');
+            const lightsGroup = document.getElementById('nawales-lights-g');
+            
+            hoursGroup.innerHTML = '';
+            lightsGroup.innerHTML = '';
+
+            // 1. Renderizar las 12 horas análogas sobre el lienzo
+            for (let hour = 1; hour <= 12; hour++) {
+                const angle = (hour * 30) * Math.PI / 180;
+                const radius = 135; // Posicionamiento sobre el círculo interno
+                
+                const x = 300 + radius * Math.sin(angle);
+                const y = 300 - radius * Math.cos(angle);
+                
+                const numSVG = generateMayanNumeralSVG(hour, "url(#gold-grad)");
+                
+                const hourG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                hourG.classList.add("mayan-num-g");
+                hourG.setAttribute("id", `hour-num-${hour}`);
+                hourG.setAttribute("transform", `translate(${x}, ${y})`);
+                hourG.innerHTML = numSVG;
+                
+                // Interacciones
+                hourG.addEventListener('mouseenter', () => displayHourTooltip(hour));
+                hourG.addEventListener('click', () => displayHourTooltip(hour));
+                
+                hoursGroup.appendChild(hourG);
+            }
+
+            // 2. Renderizar los focos de brillo interactivo sobre los 20 Nawales del fondo
+            for (let i = 0; i < 20; i++) {
+                const angle = (i * 18) * Math.PI / 180; // 360 / 20 = 18 grados
+                const radius = 236; // Coincide con la rueda de nawales del fondo de la imagen
+                
+                const x = 300 + radius * Math.sin(angle);
+                const y = 300 - radius * Math.cos(angle);
+                
+                const lightG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                lightG.classList.add("rotating-gears-g");
+                lightG.setAttribute("id", `light-nawal-${i}`);
+                lightG.setAttribute("transform", `translate(${x}, ${y})`);
+                
+                // Brillo circular interactivo transparente
+                lightG.innerHTML = `
+                    <circle cx="0" cy="0" r="20" fill="#10251e" stroke="#b89843" stroke-width="0.8"/>
+                    <text x="0" y="3" text-anchor="middle" fill="#f5e29b" font-size="10" font-family="sans-serif">${tzolkinNawalesKiche[i].name}</text>
+                    <circle cx="0" cy="0" r="22" fill="none" stroke="var(--gold)" stroke-width="2" opacity="0" class="nawal-ring-glow"/>
+                `;
+                
+                // Al pasar el cursor, activa el tooltip del Nawal
+                lightG.addEventListener('mouseenter', () => displayNawalTooltip(i));
+                lightG.addEventListener('click', () => displayNawalTooltip(i));
+                
+                lightsGroup.appendChild(lightG);
+            }
+        }
+
+        // Mostrar información de las horas mayas
+        function displayHourTooltip(hour) {
+            const data = mayanNumeralsData[hour];
+            document.getElementById('tooltip-title').textContent = `${data.name} (${hour})`;
+            document.getElementById('tooltip-pronun').textContent = `Pronunciación original K'iche': "${data.pronun}"`;
+            document.getElementById('tooltip-desc').textContent = data.meaning;
+            
+            document.getElementById('tooltip-glyph-container').innerHTML = `
+                <svg viewBox="-15 -15 30 30" class="codex-num-svg">
+                    ${generateMayanNumeralSVG(hour, "url(#gold-grad)")}
+                </svg>
+            `;
+        }
+
+        // Mostrar información de los Nawales
+        function displayNawalTooltip(index) {
+            const data = tzolkinNawalesKiche[index];
+            document.getElementById('tooltip-title').textContent = `Nawal: ${data.name}`;
+            document.getElementById('tooltip-pronun').textContent = `Posición en Cholq'ij: ${index + 1} de 20`;
+            document.getElementById('tooltip-desc').textContent = data.meaning;
+            
+            document.getElementById('tooltip-glyph-container').innerHTML = `
+                <div style="width: 32px; height: 32px; border-radius: 50%; background:${data.color}; border: 1.5px solid var(--gold); display: flex; align-items:center; justify-content:center; font-size: 0.72rem; font-weight:900; color:#000;">
+                    ${index + 1}
+                </div>
+            `;
+        }
+
+        // MATEMÁTICAS ASTRONÓMICAS MAYAS (CON CORRELACIÓN GMT 584,283)
+        const MAYAN_EPOCH_JDN = 584283; // 13.0.0.0.0 4 Ajaw (Ajpu') 8 Kumk'u
+
+        function getJulianDayNumber(date) {
+            let year = date.getFullYear();
+            let month = date.getMonth() + 1; // 1-indexed
+            let day = date.getDate();
+            
+            if (month <= 2) {
+                year -= 1;
+                month += 12;
+            }
+            let A = Math.floor(year / 100);
+            let B = Math.floor(A / 4) - A + 2;
+            let C = Math.floor(365.25 * (year + 4716));
+            let D = Math.floor(30.6001 * (month + 1));
+            
+            // JDN de fecha local pura para sincronización perfecta del día
+            return C + D + day + B - 1524;
+        }
+
+        function calculateMayanCalendars(date) {
+            const jdn = getJulianDayNumber(date);
+            const daysElapsed = Math.floor(jdn - MAYAN_EPOCH_JDN);
+            
+            // 1. Cuenta Larga
+            const baktun = Math.floor(daysElapsed / 144000);
+            let rem = daysElapsed % 144000;
+            const katun = Math.floor(rem / 7200);
+            rem %= 7200;
+            const tun = Math.floor(rem / 360);
+            rem %= 360;
+            const winal = Math.floor(rem / 20);
+            const kin = rem % 20;
+            
+            const longCountStr = `${baktun}.${katun}.${tun}.${winal}.${kin}`;
+
+            // 2. Cholq'ij / Tzolk'in (Sagrado 260 días)
+            // Tono: (daysElapsed + 3) % 13 + 1
+            const tzolkinTone = (daysElapsed + 3) % 13 + 1;
+            
+            // Nawal del día: (daysElapsed + 19) % 20
+            // Corresponde a la secuencia K'iche': Imox (0) ... Ajpu' (19)
+            const tzolkinDayIndex = (daysElapsed + 19) % 20;
+            const tzolkinName = tzolkinNawalesKiche[tzolkinDayIndex].name;
+            const tzolkinDateStr = `${tzolkinTone} ${tzolkinName}`;
+
+            // 3. Haab' (Solar 365 días)
+            const haabDayOfYear = (daysElapsed + 348) % 365;
+            let haabMonthIndex = Math.floor(haabDayOfYear / 20);
+            let haabDayOfMonth = haabDayOfYear % 20;
+            
+            if (haabDayOfYear >= 360) {
+                haabMonthIndex = 18;
+                haabDayOfMonth = haabDayOfYear - 360;
+            }
+            const haabDateStr = `${haabDayOfMonth} ${haabMonths[haabMonthIndex]}`;
+
+            // 4. Señor de la Noche (Ciclo de 9 días)
+            const lordNightIndex = (daysElapsed + 8) % 9;
+            const lordNightStr = lordsOfNight[lordNightIndex];
+
+            // 5. Fase Lunar
+            // Ciclo sinódico promedio de 29.53059 días. Luna Nueva de referencia JDN 2451550.1
+            const lunarAge = (jdn - 2451550.1) % 29.53059;
+            const finalLunarAge = lunarAge < 0 ? lunarAge + 29.53059 : lunarAge;
+            
+            let lunarPhaseName = "";
+            let lunarIcon = "🌙";
+            
+            if (finalLunarAge < 1.5) { lunarPhaseName = "Luna Nueva"; lunarIcon = "🌑"; }
+            else if (finalLunarAge < 6.5) { lunarPhaseName = "Luna creciente"; lunarIcon = "🌒"; }
+            else if (finalLunarAge < 9.0) { lunarPhaseName = "Cuarto Creciente"; lunarIcon = "🌓"; }
+            else if (finalLunarAge < 13.5) { lunarPhaseName = "Gibosa Creciente"; lunarIcon = "🌔"; }
+            else if (finalLunarAge < 16.0) { lunarPhaseName = "Luna Llena"; lunarIcon = "🌕"; }
+            else if (finalLunarAge < 21.0) { lunarPhaseName = "Gibosa Menguante"; lunarIcon = "🌖"; }
+            else if (finalLunarAge < 23.5) { lunarPhaseName = "Cuarto Menguante"; lunarIcon = "🌗"; }
+            else if (finalLunarAge < 28.0) { lunarPhaseName = "Luna Menguante"; lunarIcon = "🌘"; }
+            else { lunarPhaseName = "Luna Nueva"; lunarIcon = "🌑"; }
+
+            return {
+                longCount: longCountStr,
+                tzolkin: tzolkinDateStr,
+                tzolkinIndex: tzolkinDayIndex,
+                haab: haabDateStr,
+                lordNight: lordNightStr,
+                lunarAge: finalLunarAge.toFixed(1),
+                lunarPhase: lunarPhaseName,
+                lunarIcon: lunarIcon
+            };
+        }
+
+
+        // ACTUALIZACIÓN DE HORA Y SINCRONIZACIÓN DE MANECILLAS
+        let isTimeMachineMode = false;
+        let manualTimeOffset = 0; 
+
+        function formatDigitalTime(date) {
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
+            return `${hours}:${minutes}:${seconds}`;
+        }
+
+        const monthsSpanish = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+        function formatGregorianDate(date) {
+            return `${date.getDate()} ${monthsSpanish[date.getMonth()]} ${date.getFullYear()}`;
+        }
+
+        function tickClock() {
+            let now = new Date();
+            if (isTimeMachineMode) {
+                now = new Date(now.getTime() + manualTimeOffset);
+            }
+
+            // 1. Hora Digital e Info
+            document.getElementById('system-time-digital').textContent = formatDigitalTime(now);
+            document.getElementById('gregorian-date-val').textContent = formatGregorianDate(now);
+
+            // 2. Cálculos astronómicos mayas sincrónicos
+            const cMayas = calculateMayanCalendars(now);
+            
+            document.getElementById('longcount-date-val').textContent = cMayas.longCount;
+            document.getElementById('tzolkin-date-val').textContent = cMayas.tzolkin;
+            document.getElementById('haab-date-val').textContent = cMayas.haab;
+            document.getElementById('lord-night-val').textContent = cMayas.lordNight;
+            document.getElementById('lunar-phase-val').textContent = `${cMayas.lunarPhase} (${cMayas.lunarAge} días)`;
+            document.getElementById('lunar-icon-container').textContent = cMayas.lunarIcon;
+
+            // 3. Resaltar engranaje del Nawal del día actual sobre el fondo
+            document.querySelectorAll('.nawal-ring-glow').forEach(el => {
+                el.setAttribute('opacity', '0');
+                el.setAttribute('stroke', 'var(--gold)');
+            });
+            
+            const activeLightEl = document.querySelector(`#light-nawal-${cMayas.tzolkinIndex} circle`);
+            if (activeLightEl) {
+                activeLightEl.setAttribute('opacity', '1');
+                activeLightEl.setAttribute('stroke', 'var(--jade-light)');
+                activeLightEl.setAttribute('filter', 'url(#glow-gold)');
+            }
+
+            // 4. Manecillas análogas continuas
+            const ms = now.getMilliseconds();
+            const sec = now.getSeconds();
+            const min = now.getMinutes();
+            const hr = now.getHours();
+
+            const secAngle = (sec * 6) + (ms * 0.006);
+            const minAngle = (min * 6) + (sec * 0.1);
+            const hrAngle = (hr * 30) + (min * 0.5);
+
+            document.getElementById('second-hand-g').setAttribute('transform', `translate(300, 300) rotate(${secAngle})`);
+            document.getElementById('minute-hand-g').setAttribute('transform', `translate(300, 300) rotate(${minAngle})`);
+            document.getElementById('hour-hand-g').setAttribute('transform', `translate(300, 300) rotate(${hrAngle})`);
+
+            // Rotación lenta decorativa del astrolabio místico
+            const astrolabeAngle = (secAngle * 0.08) + (minAngle * 0.02);
+            const astrolabeEl = document.getElementById('astrolabe-ring-g');
+            if (astrolabeEl) {
+                astrolabeEl.setAttribute('transform', `rotate(${astrolabeAngle}, 300, 300)`);
+            }
+
+            // Resaltar la hora actual en números mayas
+            let currentHour12 = hr % 12;
+            if (currentHour12 === 0) currentHour12 = 12;
+            document.querySelectorAll('.mayan-num-g').forEach(el => el.classList.remove('active-hour'));
+            const activeHourEl = document.getElementById(`hour-num-${currentHour12}`);
+            if (activeHourEl) activeHourEl.classList.add('active-hour');
+
+            if (!isTimeMachineMode) {
+                requestAnimationFrame(tickClock);
+            }
+        }
+
+
+        // CONTROL DE MÁQUINA DEL TIEMPO
+        const timeModeBtn = document.getElementById('time-mode-btn');
+        const slidersContainer = document.getElementById('sliders-container');
+        const clockRing = document.getElementById('clock-ring');
+        
+        const hourSlider = document.getElementById('hour-slider');
+        const minuteSlider = document.getElementById('minute-slider');
+        const daySlider = document.getElementById('day-slider');
+        
+        const hourSliderVal = document.getElementById('hour-slider-val');
+        const minuteSliderVal = document.getElementById('minute-slider-val');
+        const daySliderVal = document.getElementById('day-slider-val');
+
+        timeModeBtn.addEventListener('click', () => {
+            isTimeMachineMode = !isTimeMachineMode;
+            
+            if (isTimeMachineMode) {
+                timeModeBtn.classList.add('active');
+                timeModeBtn.innerHTML = `<span>🔥</span> <span>Regresar al Tiempo Real</span>`;
+                slidersContainer.classList.add('active');
+                clockRing.classList.add('time-machine-active');
+                
+                const now = new Date();
+                hourSlider.value = now.getHours();
+                minuteSlider.value = now.getMinutes();
+                daySlider.value = 0;
+                
+                updateSliderDisplay();
+                calculateManualTime();
+            } else {
+                timeModeBtn.classList.remove('active');
+                timeModeBtn.innerHTML = `<span>⏳</span> <span>Activar Máquina del Tiempo</span>`;
+                slidersContainer.classList.remove('active');
+                clockRing.classList.remove('time-machine-active');
+                
+                manualTimeOffset = 0;
+                tickClock();
+            }
+        });
+
+        function updateSliderDisplay() {
+            hourSliderVal.textContent = `${hourSlider.value}h`;
+            minuteSliderVal.textContent = `${String(minuteSlider.value).padStart(2, '0')}m`;
+            
+            const days = parseInt(daySlider.value);
+            daySliderVal.textContent = days === 0 ? "Hoy" : (days > 0 ? `+${days} días` : `${days} días`);
+        }
+
+        function calculateManualTime() {
+            if (!isTimeMachineMode) return;
+            const now = new Date();
+            const target = new Date();
+            
+            target.setDate(now.getDate() + parseInt(daySlider.value));
+            target.setHours(parseInt(hourSlider.value));
+            target.setMinutes(parseInt(minuteSlider.value));
+            target.setSeconds(0);
+            target.setMilliseconds(0);
+            
+            manualTimeOffset = target.getTime() - now.getTime();
+            tickClock();
+        }
+
+        [hourSlider, minuteSlider, daySlider].forEach(slider => {
+            slider.addEventListener('input', () => {
+                updateSliderDisplay();
+                calculateManualTime();
+                playDrumRitualNote(80, 0.05); // Nota baja sutil
+            });
+        });
+
+
+        // AUDIO PROCEDURAL CEREMONIAL (WEB AUDIO API)
+        let audioCtx = null;
+        let windNoiseNode = null;
+        let windGain = null;
+        let fluteInterval = null;
+
+        function initAudioContext() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function startForestWind() {
+            initAudioContext();
+            const bufferSize = 2 * audioCtx.sampleRate;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+            
+            const whiteNoise = audioCtx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+            whiteNoise.loop = true;
+            
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(450, audioCtx.currentTime);
+            filter.Q.setValueAtTime(2.0, audioCtx.currentTime);
+            
+            const lfo = audioCtx.createOscillator();
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(0.08, audioCtx.currentTime); // LFO a 0.08Hz
+            
+            const lfoGain = audioCtx.createGain();
+            lfoGain.gain.setValueAtTime(150, audioCtx.currentTime);
+            
+            lfo.connect(lfoGain);
+            lfoGain.connect(filter.frequency);
+            
+            windGain = audioCtx.createGain();
+            windGain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            
+            whiteNoise.connect(filter);
+            filter.connect(windGain);
+            windGain.connect(audioCtx.destination);
+            
+            lfo.start();
+            whiteNoise.start();
+            windNoiseNode = whiteNoise;
+        }
+
+        function stopForestWind() {
+            if (windNoiseNode) {
+                try { windNoiseNode.stop(); } catch(e) {}
+                windNoiseNode = null;
+            }
+        }
+
+        const fluteNotes = [440, 523.25, 587.33, 659.25, 783.99, 880];
+        function playFluteTone() {
+            if (!audioCtx) return;
+            const noteFreq = fluteNotes[Math.floor(Math.random() * fluteNotes.length)];
+            const now = audioCtx.currentTime;
+            
+            const osc = audioCtx.createOscillator();
+            const oscHarmonic = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+            
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(noteFreq, now);
+            
+            // Vibrato
+            const vibrato = audioCtx.createOscillator();
+            const vibratoGain = audioCtx.createGain();
+            vibrato.type = 'sine';
+            vibrato.frequency.setValueAtTime(5.5, now);
+            vibratoGain.gain.setValueAtTime(3.5, now);
+            vibrato.connect(vibratoGain);
+            vibratoGain.connect(osc.frequency);
+            vibrato.start();
+
+            // Armónico
+            oscHarmonic.type = 'sine';
+            oscHarmonic.frequency.setValueAtTime(noteFreq * 2, now);
+            
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1100, now);
+            
+            gainNode.gain.setValueAtTime(0, now);
+            gainNode.gain.linearRampToValueAtTime(0.12, now + 0.4);
+            gainNode.gain.setValueAtTime(0.12, now + 1.8);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, now + 3.2);
+            
+            osc.connect(filter);
+            oscHarmonic.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start(now);
+            oscHarmonic.start(now);
+            osc.stop(now + 3.5);
+            oscHarmonic.stop(now + 3.5);
+            vibrato.stop(now + 3.5);
+        }
+
+        function startRitualFlute() {
+            initAudioContext();
+            playFluteTone();
+            fluteInterval = setInterval(playFluteTone, 4200);
+        }
+
+        function stopRitualFlute() {
+            if (fluteInterval) {
+                clearInterval(fluteInterval);
+                fluteInterval = null;
+            }
+        }
+
+        function playDrumRitualNote(pitch = 95, volume = 0.4) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(pitch, now);
+            osc.frequency.exponentialRampToValueAtTime(40, now + 0.26);
+            
+            gain.gain.setValueAtTime(volume, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.32);
+        }
+
+        const btnForest = document.getElementById('btn-audio-forest');
+        const btnFlute = document.getElementById('btn-audio-flute');
+        const btnDrum = document.getElementById('btn-audio-drum');
+        
+        let forestOn = false;
+        let fluteOn = false;
+        let drumInterval = null;
+
+        btnForest.addEventListener('click', () => {
+            initAudioContext();
+            forestOn = !forestOn;
+            if (forestOn) {
+                btnForest.classList.add('active');
+                startForestWind();
+            } else {
+                btnForest.classList.remove('active');
+                stopForestWind();
+            }
+        });
+
+        btnFlute.addEventListener('click', () => {
+            initAudioContext();
+            fluteOn = !fluteOn;
+            if (fluteOn) {
+                btnFlute.classList.add('active');
+                startRitualFlute();
+            } else {
+                btnFlute.classList.remove('active');
+                stopRitualFlute();
+            }
+        });
+
+        btnDrum.addEventListener('click', () => {
+            initAudioContext();
+            if (drumInterval) {
+                clearInterval(drumInterval);
+                drumInterval = null;
+                btnDrum.classList.remove('active');
+            } else {
+                btnDrum.classList.add('active');
+                drumInterval = setInterval(() => {
+                    playDrumRitualNote(100, 0.4);
+                    setTimeout(() => playDrumRitualNote(85, 0.3), 260);
+                }, 3000);
+                
+                playDrumRitualNote(100, 0.4);
+                setTimeout(() => playDrumRitualNote(85, 0.3), 260);
+            }
+        });
+
+
+        // MODAL Y GESTIÓN DEL CÓDICE
+        const codexModal = document.getElementById('codex-modal');
+        const openCodexBtn = document.getElementById('open-codex-btn');
+        const openCodexBtnFooter = document.getElementById('open-codex-btn-footer');
+        const closeCodexBtn = document.getElementById('close-codex-btn');
+
+        function openModal() {
+            codexModal.classList.add('open');
+            renderCodexNumbers();
+            playDrumRitualNote(110, 0.15); 
+        }
+
+        function closeModal() {
+            codexModal.classList.remove('open');
+        }
+
+        openCodexBtn.addEventListener('click', openModal);
+        openCodexBtnFooter.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+        closeCodexBtn.addEventListener('click', closeModal);
+        codexModal.addEventListener('click', (e) => {
+            if (e.target === codexModal) closeModal();
+        });
+
+        function renderCodexNumbers() {
+            const grid = document.getElementById('codex-nums-grid');
+            if (grid.children.length > 0) return;
+
+            for (let i = 1; i <= 12; i++) {
+                const data = mayanNumeralsData[i];
+                const card = document.createElement('div');
+                card.classList.add('codex-num-card');
+                card.innerHTML = `
+                    <span class="codex-num-val">${i}</span>
+                    <svg viewBox="-15 -15 30 30" class="codex-num-svg">
+                        ${generateMayanNumeralSVG(i, "url(#gold-grad)")}
+                    </svg>
+                    <span class="codex-num-name">${data.name}</span>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+
+        // ARRANQUE INICIAL
+        window.addEventListener('DOMContentLoaded', () => {
+            createAmbientParticles();
+            renderClockFace();
+            tickClock();
+            
+            // Cargar por defecto la descripción del número 1 (Jun)
+            displayHourTooltip(1);
+        });
+    </script>
+</body>
+</html>
