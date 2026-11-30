@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Edwin Alberto Castillo Lepe">
+    <meta name="reply-to" content="carele81@gmail.com">
+    <meta name="copyright" content="Edwin Alberto Castillo Lepe">
+    
+    <title>Cruz Cósmica Maya</title>
+    
+    <!-- Google Fonts para una tipografía premium de corte místico y moderno -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 id="mainTitle">Cruz Cósmica Maya</h1>
+        <div class="subtitle">Cálculo Sagrado</div><p style="max-width:760px;margin:1rem auto;padding:1rem;border:1px solid #d4af37;border-radius:10px;line-height:1.6">Recurso cultural y de interpretación simbólica. Los cálculos y su correspondencia con las tradiciones calendáricas mayas están pendientes de validación especializada. Las interpretaciones no constituyen diagnósticos científicos ni predicciones verificadas. La posición de concepción es simbólica, no una estimación clínica.</p>
+    </header>
+
+    <!-- ACORDEÓN EDUCATIVO INTRODUCTORIO -->
+    <div class="intro-accordion">
+        <button class="accordion-header" id="accordionToggle" type="button" aria-expanded="false" aria-controls="accContent">
+            <span class="accordion-title">
+                <span>✦</span> ¿Qué es la Cruz Cósmica Maya?
+            </span>
+            <span class="accordion-icon" id="accIcon">▼</span>
+        </button>
+        <div class="accordion-content" id="accContent">
+            <p>La <b>Cruz Cósmica Maya</b> es una poderosa estructura energética y de autoconocimiento basada en la sabiduría del sagrado calendario astronómico y ritual <b>Cholq'ij</b> (de 260 días), conservado celosamente por los guías espirituales (Ajq'ijab') del pueblo maya de Guatemala.</p>
+            <p>Este cálculo entrelaza 9 energías o <b>Nahuales</b> y el <b>Ri MAM</b> o cargador del año que acompañan tu existencia:</p>
+                        <ul class="intro-list">
+                <li><b>El Corazón (Nacimiento):</b> Tu signo central, tu esencia fundamental, rasgos de personalidad, virtudes innatas y tu vehículo principal en esta encarnación.</li>
+                <li><b>La Raíz (Concepción):</b> La energía que regía la posición simbólica de concepción según el modelo de esta aplicación. Rige tu subconsciente, dones ocultos y tu herencia kármica del pasado.</li>
+                <li><b>Los Pensamientos:</b> Las dos energías superiores laterales matizan tu visión mental, memoria espiritual y forma de comprender la vida.</li>
+                <li><b>Las Manos:</b> Las dos energías laterales intermedias muestran tu manera de actuar, sostener, crear y relacionarte con lo material y lo espiritual.</li>
+                <li><b>La Meta (Destino):</b> El norte evolutivo de tu alma, tu propósito de vida maduro y el legado hacia el cual transitarás a lo largo de los años.</li>
+                <li><b>Los Pies:</b> Las dos energías inferiores laterales acompañan tu caminar, decisiones prácticas y forma de avanzar hacia tu destino.</li>
+                <li><b>Ri MAM (Cargador del Año):</b> La energía que sostiene el ciclo anual de tu nacimiento, calculada según la tabla tradicional de cargadores.</li>
+            </ul>
+            <p>Cada una de estas energías se acompaña de un <b>Tono Numérico (del 1 al 13)</b>, los cuales expresan la frecuencia vibratoria y la intensidad con la que estas fuerzas se manifiestan en tu vida.</p>
+        </div>
+    </div>
+
+    <!-- TARJETA DE ENTRADA -->
+    <div class="input-card">
+        <label class="input-card-title" for="dateInput">Selecciona tu Fecha de Nacimiento</label>
+        <div class="input-row">
+            <input type="date" id="dateInput" value="2000-01-01">
+            <button class="btn" id="calculateBtn" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg>
+                Revelar Cruz
+            </button>
+        </div>
+    </div>
+
+    <!-- CARGADOR SOLAR MAYA -->
+    <div id="solarLoader" class="solar-loader-container">
+        <!-- SVG de Rueda Solar / Calendario maya giratorio -->
+        <svg class="solar-wheel" viewBox="0 0 100 100" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" stroke-width="2" stroke-dasharray="10 5" />
+            <circle cx="50" cy="50" r="35" stroke-width="1.5" stroke-dasharray="5 5" />
+            <circle cx="50" cy="50" r="22" stroke-width="3" />
+            <path d="M50 5 L50 22 M50 78 L50 95 M5 50 L22 50 M78 50 L95 50" stroke-width="3" />
+            <path d="M18.2 18.2 L30.2 30.2 M69.8 69.8 L81.8 81.8 M18.2 81.8 L30.2 69.8 M69.8 30.2 L81.8 18.2" stroke-width="2" />
+            <circle cx="50" cy="50" r="8" fill="currentColor" />
+        </svg>
+        <div class="loader-text">Consultando el Cholq'ij...</div>
+    </div>
+
+    <!-- DISEÑO VISUAL DE LA CRUZ -->
+    <div id="crossLayout" class="cross-container">
+        <!-- Canvas de líneas de energía cruzadas en SVG de fondo -->
+        <svg class="cross-lines" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50%" y1="15%" x2="50%" y2="85%" stroke="rgba(212, 175, 55, 0.18)" stroke-width="2" />
+            <line x1="15%" y1="50%" x2="85%" y2="50%" stroke="rgba(212, 175, 55, 0.18)" stroke-width="2" />
+        </svg>
+        
+        <div class="cross-grid cross-grid-nine">
+            <!-- Fila superior: pensamiento y concepción -->
+            <div class="node top-left" id="node-concepcion-izquierda" role="button" tabindex="0" data-scroll-target="card-concepcion" aria-label="Ver detalle de pensamiento derecho">
+                <span class="node-label">Pensamiento derecho</span>
+                <span class="node-num-container" id="concLeftNumContainer"></span>
+                <div class="node-glyph-container" id="concLeftGlyphContainer"></div>
+                <span class="node-name" id="concLeftName"></span>
+                <span class="node-animal" id="concLeftAnimal"></span>
+            </div>
+            <div class="node top" id="node-concepcion" role="button" tabindex="0" data-scroll-target="card-concepcion" aria-label="Ver detalle de concepción central">
+                <span class="node-label">Concepción</span>
+                <span class="node-num-container" id="concNumContainer"></span>
+                <div class="node-glyph-container" id="concGlyphContainer"></div>
+                <span class="node-name" id="concName"></span>
+                <span class="node-animal" id="concAnimal"></span>
+            </div>
+            <div class="node top-right" id="node-concepcion-derecha" role="button" tabindex="0" data-scroll-target="card-concepcion" aria-label="Ver detalle de pensamiento izquierdo">
+                <span class="node-label">Pensamiento izquierdo</span>
+                <span class="node-num-container" id="concRightNumContainer"></span>
+                <div class="node-glyph-container" id="concRightGlyphContainer"></div>
+                <span class="node-name" id="concRightName"></span>
+                <span class="node-animal" id="concRightAnimal"></span>
+            </div>
+
+            <!-- Fila media: manos y nacimiento -->
+            <div class="node left" id="node-izquierda" role="button" tabindex="0" data-scroll-target="card-izquierda" aria-label="Ver detalle de mano derecha">
+                <span class="node-label">Mano derecha</span>
+                <span class="node-num-container" id="leftNumContainer"></span>
+                <div class="node-glyph-container" id="leftGlyphContainer"></div>
+                <span class="node-name" id="leftName"></span>
+                <span class="node-animal" id="leftAnimal"></span>
+            </div>
+            <div class="node center" id="node-nacimiento" role="button" tabindex="0" data-scroll-target="card-nacimiento" aria-label="Ver detalle de nacimiento central">
+                <span class="node-label">Nacimiento</span>
+                <span class="node-num-container" id="birthNumContainer"></span>
+                <div class="node-glyph-container" id="birthGlyphContainer"></div>
+                <span class="node-name" id="birthName"></span>
+                <span class="node-animal" id="birthAnimal"></span>
+            </div>
+            <div class="node right" id="node-derecha" role="button" tabindex="0" data-scroll-target="card-derecha" aria-label="Ver detalle de mano izquierda">
+                <span class="node-label">Mano izquierda</span>
+                <span class="node-num-container" id="rightNumContainer"></span>
+                <div class="node-glyph-container" id="rightGlyphContainer"></div>
+                <span class="node-name" id="rightName"></span>
+                <span class="node-animal" id="rightAnimal"></span>
+            </div>
+
+            <!-- Fila inferior: pies y destino -->
+            <div class="node bottom-left" id="node-destino-izquierda" role="button" tabindex="0" data-scroll-target="card-destino" aria-label="Ver detalle de pie derecho">
+                <span class="node-label">Pie derecho</span>
+                <span class="node-num-container" id="destLeftNumContainer"></span>
+                <div class="node-glyph-container" id="destLeftGlyphContainer"></div>
+                <span class="node-name" id="destLeftName"></span>
+                <span class="node-animal" id="destLeftAnimal"></span>
+            </div>
+            <div class="node bottom" id="node-destino" role="button" tabindex="0" data-scroll-target="card-destino" aria-label="Ver detalle de destino central">
+                <span class="node-label">Destino</span>
+                <span class="node-num-container" id="destNumContainer"></span>
+                <div class="node-glyph-container" id="destGlyphContainer"></div>
+                <span class="node-name" id="destName"></span>
+                <span class="node-animal" id="destAnimal"></span>
+            </div>
+            <div class="node bottom-right" id="node-destino-derecha" role="button" tabindex="0" data-scroll-target="card-destino" aria-label="Ver detalle de pie izquierdo">
+                <span class="node-label">Pie izquierdo</span>
+                <span class="node-num-container" id="destRightNumContainer"></span>
+                <div class="node-glyph-container" id="destRightGlyphContainer"></div>
+                <span class="node-name" id="destRightName"></span>
+                <span class="node-animal" id="destRightAnimal"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESUMEN VISIBLE DEL RI MAM / CARGADOR DEL AÑO -->
+    <div id="mamSummary" class="mam-summary" aria-live="polite">
+        <div class="mam-summary-glyph" id="mamSummaryGlyph"></div>
+        <div class="mam-summary-copy">
+            <span class="mam-summary-kicker">Ri MAM / Cargador del Año</span>
+            <h2 id="mamSummaryTitle">Cargador del Año</h2>
+            <p id="mamSummaryCycle"></p>
+            <p id="mamSummaryTone"></p>
+        </div>
+    </div>
+    <!-- PANELES DE EXPLICACIÓN Y LECTURAS DETALLADAS -->
+    <div id="influencePanel" class="influence-section">
+        <h2 class="influence-title">Interpretación de tu Alquimia Maya</h2>
+        
+        <!-- CARD 1: Nacimiento -->
+        <div class="card pos-nacimiento" id="card-nacimiento">
+            <div class="card-header-row">
+                <div class="card-title-block">
+                    <div class="card-glyph-container" id="descBirthGlyph"></div>
+                    <div class="card-meta-title">
+                        <span class="card-subtitle">1. El Corazón de la Cruz</span>
+                        <h3 id="descBirthTitle">El Corazón (Nacimiento)</h3>
+                    </div>
+                </div>
+                <div class="card-badges">
+                    <span class="badge" id="badgeBirthDirection">Centro</span>
+                    <span class="badge" id="badgeBirthElement">Jade</span>
+                </div>
+            </div>
+            <div class="card-content">
+                <p class="card-desc-p" id="descBirthText"></p>
+                <div class="bullets-container">
+                    <div>
+                        <b style="color: var(--gold)">Fortalezas y Luz:</b>
+                        <ul class="bullet-list" id="listBirthStrengths"></ul>
+                    </div>
+                    <div>
+                        <b style="color: #ff8888">Desafíos y Sombras:</b>
+                        <ul class="bullet-list" id="listBirthWeaknesses"></ul>
+                    </div>
+                </div>
+                <div class="advice-box" id="boxBirthAdvice"></div>
+            </div>
+        </div>
+
+        <!-- CARD 2: Concepción -->
+        <div class="card pos-concepcion" id="card-concepcion">
+            <div class="card-header-row">
+                <div class="card-title-block">
+                    <div class="card-glyph-container" id="descConcGlyph"></div>
+                    <div class="card-meta-title">
+                        <span class="card-subtitle">2. La Raíz del Alma</span>
+                        <h3 id="descConcTitle">La Concepción</h3>
+                    </div>
+                </div>
+                <div class="card-badges">
+                    <span class="badge" id="badgeConcDirection"></span>
+                    <span class="badge" id="badgeConcElement"></span>
+                </div>
+            </div>
+            <div class="card-content">
+                <p class="card-desc-p">
+                    <b>Tu origen kármico y subconsciente:</b> Rige la energía que tus padres encarnaban al momento de gestarte, sembrando las memorias profundas de tu subconsciente y dones latentes del pasado.
+                </p>
+                <p class="card-desc-p" id="descConcText"></p>
+                <div class="bullets-container">
+                    <div>
+                        <b style="color: var(--gold)">Atributos del Pasado:</b>
+                        <ul class="bullet-list" id="listConcStrengths"></ul>
+                    </div>
+                    <div>
+                        <b style="color: #ff8888">Retos Kármicos:</b>
+                        <ul class="bullet-list" id="listConcWeaknesses"></ul>
+                    </div>
+                </div>
+                <div class="advice-box" id="boxConcAdvice"></div>
+            </div>
+        </div>
+
+        <!-- CARD 3: Destino -->
+        <div class="card pos-destino" id="card-destino">
+            <div class="card-header-row">
+                <div class="card-title-block">
+                    <div class="card-glyph-container" id="descDestGlyph"></div>
+                    <div class="card-meta-title">
+                        <span class="card-subtitle">3. La Meta Espiritual</span>
+                        <h3 id="descDestTitle">El Destino</h3>
+                    </div>
+                </div>
+                <div class="card-badges">
+                    <span class="badge" id="badgeDestDirection"></span>
+                    <span class="badge" id="badgeDestElement"></span>
+                </div>
+            </div>
+            <div class="card-content">
+                <p class="card-desc-p">
+                    <b>Tu misión de vida y evolución:</b> Es la cima de tu cruz, la energía que guiará tus pasos de madurez, indicándote hacia dónde evoluciona tu espíritu y el legado final que dejas en esta encarnación.
+                </p>
+                <p class="card-desc-p" id="descDestText"></p>
+                <div class="bullets-container">
+                    <div>
+                        <b style="color: var(--gold)">Camino de Maestría:</b>
+                        <ul class="bullet-list" id="listDestStrengths"></ul>
+                    </div>
+                    <div>
+                        <b style="color: #ff8888">Pruebas en la Meta:</b>
+                        <ul class="bullet-list" id="listDestWeaknesses"></ul>
+                    </div>
+                </div>
+                <div class="advice-box" id="boxDestAdvice"></div>
+            </div>
+        </div>
+
+        <!-- CARD 4: Brazo Derecho -->
+        <div class="card pos-derecha" id="card-derecha">
+            <div class="card-header-row">
+                <div class="card-title-block">
+                    <div class="card-glyph-container" id="descRightGlyph"></div>
+                    <div class="card-meta-title">
+                        <span class="card-subtitle">4. Fuerza Material y de Acción</span>
+                        <h3 id="descRightTitle">Brazo Derecho</h3>
+                    </div>
+                </div>
+                <div class="card-badges">
+                    <span class="badge" id="badgeRightDirection"></span>
+                    <span class="badge" id="badgeRightElement"></span>
+                </div>
+            </div>
+            <div class="card-content">
+                <p class="card-desc-p">
+                    <b>Tu relación con el mundo externo:</b> El soporte material rige tus finanzas, tu trabajo, tu vida profesional y tu interacción con la sociedad. Aporta fuerza, concreción y discernimiento práctico.
+                </p>
+                <p class="card-desc-p" id="descRightText"></p>
+                <div class="bullets-container">
+                    <div>
+                        <b style="color: var(--gold)">Recursos Materiales:</b>
+                        <ul class="bullet-list" id="listRightStrengths"></ul>
+                    </div>
+                    <div>
+                        <b style="color: #ff8888">Desafíos Prácticos:</b>
+                        <ul class="bullet-list" id="listRightWeaknesses"></ul>
+                    </div>
+                </div>
+                <div class="advice-box" id="boxRightAdvice"></div>
+            </div>
+        </div>
+
+        <!-- CARD 5: Brazo Izquierdo -->
+        <div class="card pos-izquierda" id="card-izquierda">
+            <div class="card-header-row">
+                <div class="card-title-block">
+                    <div class="card-glyph-container" id="descLeftGlyph"></div>
+                    <div class="card-meta-title">
+                        <span class="card-subtitle">5. Fuerza Interna y Emocional</span>
+                        <h3 id="descLeftTitle">Brazo Izquierdo</h3>
+                    </div>
+                </div>
+                <div class="card-badges">
+                    <span class="badge" id="badgeLeftDirection"></span>
+                    <span class="badge" id="badgeLeftElement"></span>
+                </div>
+            </div>
+            <div class="card-content">
+                <p class="card-desc-p">
+                    <b>Tu mundo familiar y psíquico:</b> El cargador espiritual sostiene tus emociones profundas, tu intuición, la familia íntima y tus capacidades extrasensoriales o de resguardo interior.
+                </p>
+                <p class="card-desc-p" id="descLeftText"></p>
+                <div class="bullets-container">
+                    <div>
+                        <b style="color: var(--gold)">Cualidades Intuitivas:</b>
+                        <ul class="bullet-list" id="listLeftStrengths"></ul>
+                    </div>
+                    <div>
+                        <b style="color: #ff8888">Bloqueos Emocionales:</b>
+                        <ul class="bullet-list" id="listLeftWeaknesses"></ul>
+                    </div>
+                </div>
+                <div class="advice-box" id="boxLeftAdvice"></div>
+            </div>
+        </div>
+
+        <!-- CARD 6: Ri MAM / Cargador del Año -->
+        <div class="card pos-mam" id="card-mam">
+            <div class="card-header-row">
+                <div class="card-title-block">
+                    <div class="card-glyph-container" id="descMamGlyph"></div>
+                    <div class="card-meta-title">
+                        <span class="card-subtitle">6. Ri MAM / Cargador del Año</span>
+                        <h3 id="descMamTitle">Ri MAM</h3>
+                    </div>
+                </div>
+                <div class="card-badges">
+                    <span class="badge" id="badgeMamStart"></span>
+                    <span class="badge" id="badgeMamPeriod"></span>
+                </div>
+            </div>
+            <div class="card-content">
+                <p class="card-desc-p" id="descMamText"></p>
+                <div class="advice-box" id="boxMamAdvice"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCIONES DE IMPRESIÓN/GUARDADO -->
+    <div id="actionsArea" class="actions-area">
+        <button class="btn btn-secondary" id="printBtn" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir / Guardar PDF
+        </button>
+    </div>
+
+    <!-- CÓDICE SAGRADO DE LOS 20 NAHUALES -->
+    <div class="codex-section">
+        <h2 class="codex-title">Códice Sagrado de los 20 Nahuales</h2>
+        <p class="codex-intro">Explora directamente la energía y vibración de los 20 señores de los días del Cholq'ij. Selecciona cualquier glifo para consultar su alquimia y sabiduría ancestral.</p>
+        <div class="codex-grid" id="codexGrid"></div>
+        <div class="codex-detail-container" id="codexDetailContainer"></div>
+    </div>
+
+    <!-- FOOTER Y CRÉDITOS -->
+    <footer>
+        <div class="author-box">
+            <span>Desarrollado y Distribuido por:</span>
+            <a href="mailto:carele81@gmail.com" class="author-link">Edwin Alberto Castillo Lepe</a>
+            <a href="mailto:carele81@gmail.com" class="author-email">carele81@gmail.com</a>
+        </div>
+        <div class="copyright">© 2026 • Todos los Derechos Reservados</div>
+    </footer>
+</div>
+
+<button class="back-to-top" id="backToTopBtn" type="button" aria-label="Volver arriba">&#8593;</button>
+
+<script src="assets/js/app.js" defer></script>
+
+</body>
+</html>
+
+
+
+
+
