@@ -1,0 +1,16 @@
+{
+  "slug": "importaciones",
+  "name": "Importaciones",
+  "description": "Valor importado demo.",
+  "unit": "millones USD",
+  "period": "2026 DEMO",
+  "demo_value": 2350,
+  "future_source": "Banguat / SAT",
+  "data_status": "DEMO - no oficial",
+  "series": [
+    { "period": "Ene", "value": 2190 },
+    { "period": "Feb", "value": 2250 },
+    { "period": "Mar", "value": 2310 },
+    { "period": "Abr", "value": 2350 }
+  ]
+}

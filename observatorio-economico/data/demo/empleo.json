@@ -1,0 +1,16 @@
+{
+  "slug": "empleo",
+  "name": "Empleo",
+  "description": "Indicador demo de empleo formal.",
+  "unit": "miles",
+  "period": "2026 DEMO",
+  "demo_value": 1620,
+  "future_source": "IGSS / INE",
+  "data_status": "DEMO - no oficial",
+  "series": [
+    { "period": "Ene", "value": 1580 },
+    { "period": "Feb", "value": 1595 },
+    { "period": "Mar", "value": 1610 },
+    { "period": "Abr", "value": 1620 }
+  ]
+}

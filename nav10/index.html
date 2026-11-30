@@ -1,0 +1,357 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Dinámica Territorial - Castillo Lepe</title>
+    
+    <!-- Metadatos de Autoría y SEO -->
+    <meta name="author" content="Edwin Alberto Castillo Lepe">
+    <meta name="copyright" content="Edwin Alberto Castillo Lepe">
+    <meta name="description" content="Simulador de Dinámica Territorial interactivo de Edwin Alberto Castillo Lepe. Monitorea y analiza la expansión urbana y conurbación en la zona metropolitana de Quetzaltenango (Xela), Guatemala.">
+    
+    <!-- Google Fonts: Outfit (Display) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- CDN de Leaflet y Leaflet Draw -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <noscript><div class="dependency-error">Esta herramienta necesita JavaScript para cargar el mapa, las métricas y el reporte.</div></noscript>
+
+    <!-- BACKDROP GLOW ORBS -->
+    <div class="backdrop-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- HEADER NAVIGATION BAR -->
+    <header>
+        <div class="logo">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+            <span>Análisis Dinámica Territorial</span>
+        </div>
+        
+        <!-- PORTADA / MAIN AUTHOR BADGE -->
+        <div class="main-credit-badge">
+            <span>Autor: <strong>Edwin Alberto Castillo Lepe</strong></span>
+            <span>Desarrollado y distribuido por Edwin Alberto Castillo Lepe</span>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn-nav active" id="btn-map-dark" data-map-style="dark">Mapa Oscuro</button>
+            <button class="btn-nav" id="btn-map-sat" data-map-style="sat">Satelital</button>
+            <button class="btn-nav" id="btn-map-osm" data-map-style="osm">Terreno OSM</button>
+            <button class="btn-nav" id="btn-map-streets" data-map-style="streets">Calles detalladas</button>
+            <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.1); margin: 0 8px;"></div>
+            <button class="btn-nav" id="btn-map-value" data-action="toggle-land-value" style="border-color: rgba(241, 196, 15, 0.2); color: var(--color-yellow);">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--color-yellow); vertical-align: middle; margin-right: 4px;"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                Valor Suelo
+            </button>
+        </div>
+    </header>
+
+    <!-- LEFT SIDEBAR (CONTROL CENTER) -->
+    <div class="sidebar-left">
+        <div>
+            <div class="researcher-badge">Edwin Castillo Lepe</div>
+            <div class="developer-credit">Desarrollado y distribuido por Edwin Alberto Castillo Lepe</div>
+            <h1 class="panel-title">Dinámica Territorial</h1>
+            <p class="panel-subtitle">Zona Metropolitana de Quetzaltenango • Cabina de simulación urbana e histórica.</p>
+        </div>
+        
+        <div class="divider"></div>
+
+        <!-- LINE TIME PLAYER -->
+        <div class="player-container">
+            <div class="player-header">
+                <span class="player-label">Simulación Expansión</span>
+                <span class="year-neon" id="currentYearDisplay">2025</span>
+            </div>
+            
+            <div class="timeline-slider-wrapper">
+                <input type="range" class="timeline-slider" id="yearSlider" min="2000" max="2025" value="2025">
+                <div class="slider-bounds" style="margin-top: 6px;">
+                    <span>Año 2000</span>
+                    <span>Año 2025</span>
+                </div>
+            </div>
+
+            <div class="player-controls">
+                <button class="btn-play" id="btnPlay" data-action="toggle-play" title="Reproducir Simulación" aria-label="Reproducir simulación">
+                    <!-- Play icon by default -->
+                    <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <!-- Pause icon, hidden initially -->
+                    <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                
+                <div class="speed-control">
+                    <button class="speed-btn active" id="speed-1x" data-speed="1">1x</button>
+                    <button class="speed-btn" id="speed-2x" data-speed="2">2x</button>
+                    <button class="speed-btn" id="speed-5x" data-speed="5">5x</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE LEGEND -->
+        <div class="legend-section">
+            <h3 class="legend-header">Dinámicas Espaciales</h3>
+            <ul class="legend-list">
+                <li class="legend-item" data-focus-area="core" role="button" tabindex="0">
+                    <div class="legend-color" style="color: var(--color-red); background: var(--color-red);"></div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;">Saturación Núcleo Central</div>
+                        <div style="font-size:0.7rem; color:var(--text-muted);">Xela: Casco Urbano Consolidado</div>
+                    </div>
+                </li>
+                <li class="legend-item" data-focus-area="salcaja" role="button" tabindex="0">
+                    <div class="legend-color" style="color: var(--color-orange); background: var(--color-orange);"></div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;">Expansión Comercial Periférica</div>
+                        <div style="font-size:0.7rem; color:var(--text-muted);">Salcajá / Zona 3: Flujos de Inversión</div>
+                    </div>
+                </li>
+                <li class="legend-item" data-focus-area="laesperanza" role="button" tabindex="0">
+                    <div class="legend-color" style="color: var(--color-purple); background: var(--color-purple);"></div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;">Conurbación Habitacional</div>
+                        <div style="font-size:0.7rem; color:var(--text-muted);">La Esperanza: Demanda Inmobiliaria</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- CALCULADORA DE MOVILIDAD INTERMUNICIPAL -->
+        <div class="legend-section" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 14px; padding: 14px;">
+            <h3 class="legend-header" style="margin-bottom: 8px;">Costo de Movilidad (Hora Pico)</h3>
+            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px;">
+                <span style="font-size: 0.72rem; color: var(--text-muted);">Origen:</span>
+                <select id="commuteOrigin" style="background: rgba(18, 11, 36, 0.95); border: 1px solid var(--border-glass); color: white; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; flex: 1; outline: none; cursor: pointer;">
+                    <option value="esperanza">La Esperanza (Habitacional)</option>
+                    <option value="salcaja">Salcajá (Comercial)</option>
+                    <option value="sanmateo">San Mateo (Periférico)</option>
+                    <option value="olintepeque">Olintepeque (Norte)</option>
+                </select>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.72rem;">
+                <div style="background: rgba(255,255,255,0.01); padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.02);">
+                    <div style="color: var(--text-muted);">Distancia:</div>
+                    <strong id="commute-dist" style="color: var(--color-cyan);">6.2 km</strong>
+                </div>
+                <div style="background: rgba(255,255,255,0.01); padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.02);">
+                    <div style="color: var(--text-muted);">Tiempo Viaje:</div>
+                    <strong id="commute-time" style="color: var(--color-orange);">35 min</strong>
+                </div>
+                <div style="background: rgba(255,255,255,0.01); padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.02); grid-column: span 2;">
+                    <div style="color: var(--text-muted);">Costo Mensual (Tiempo + Combustible):</div>
+                    <strong id="commute-cost" style="color: var(--color-red);">Q 1,240.00</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ACTIONS PANEL -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn-action btn-purple-glow" data-action="toggle-commercial-flux">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                Analizar Flujos Económicos
+            </button>
+            <button class="btn-action" data-action="open-report">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                Exportar Reporte Territorial
+            </button>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR (ANALYTICS & METRICS) -->
+    <div class="sidebar-right">
+        <div>
+            <span class="researcher-badge" style="color: var(--color-purple); background: rgba(165, 94, 234, 0.06); border-color: rgba(165, 94, 234, 0.2);">Estadísticas</span>
+            <h2 class="panel-title">Métricas de Crecimiento</h2>
+            <p class="panel-subtitle">Estimaciones espaciales en tiempo real del área urbana.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- DYNAMIC METRICS BLOCK -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <span class="metric-title">Área Urbana</span>
+                <span class="metric-value cyan-glow" id="metric-area">78.4 km²</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-title">Población Est.</span>
+                <span class="metric-value" id="metric-pop" style="color: #fff;">352,100 hab</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-title">Densidad Promedio</span>
+                <span class="metric-value" id="metric-dens" style="color: var(--color-orange); font-size: 1.12rem;">4,491 hab/km²</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-title">Suelo Agrícola Perdido</span>
+                <span class="metric-value" id="metric-soil" style="color: var(--color-red); font-size: 1.12rem;">524.8 ha</span>
+            </div>
+        </div>
+
+        <!-- REAL-TIME EXPANSION LINE CHART -->
+        <div class="chart-box">
+            <div class="chart-header">
+                <span class="chart-title">Expansión Urbana (2000-2025)</span>
+            </div>
+            <div style="position: relative; width: 100%; height: 160px;">
+                <canvas id="expansionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- DYNAMIC GIS LAYERS & CUSTOM DRAWN AREAS -->
+        <div class="zones-list-container">
+            <div class="zones-list-header">
+                <span>Zonas de Estudio Activas</span>
+                <span id="zone-counter" style="color: var(--color-cyan); font-weight:700;">2</span>
+            </div>
+            
+            <div class="zones-scroll" id="zonesScrollContainer">
+                <!-- Zone Items will render here dynamically -->
+                <div class="zone-card" id="pre-zone-core">
+                    <div class="zone-info">
+                        <span class="zone-name">Núcleo: Saturación Urbana</span>
+                        <span class="zone-area" style="color: var(--color-red);">Área Crítica Fija</span>
+                    </div>
+                </div>
+                <div class="zone-card" id="pre-zone-conurb">
+                    <div class="zone-info">
+                        <span class="zone-name">Límite Conurbación</span>
+                        <span class="zone-area" id="metropolitan-limit-status" style="color: var(--color-purple);">Perímetro Geográfico</span>
+                    </div>
+                    <button class="btn-edit-zone" id="btn-edit-metropolitan-limit" data-action="toggle-metropolitan-limit-edit" type="button" title="Editar límite metropolitano" aria-label="Editar límite metropolitano proyectado 2030">Editar</button>
+                </div>
+            </div>
+        </div>
+        
+        <div style="font-size:0.7rem; color:var(--text-muted); text-align:center; border: 1px dashed var(--border-glass); padding: 8px; border-radius: 8px;">
+            Utilice las herramientas GIS en el mapa (esquina derecha) para trazar y medir nuevas zonas en tiempo real.
+        </div>
+    </div>
+
+    <!-- FULLSCREEN LEAFLET CONTAINER -->
+    <div id="map"></div>
+
+    <!-- --- REPORT GENERATOR MODAL --- -->
+    <div class="modal-overlay" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="reportModalTitle">Generador de Documentación Académica</h3>
+                <button class="btn-close-modal" data-action="close-report" aria-label="Cerrar reporte">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="report-sheet" id="reportContentToPrint">
+                    <div class="report-header">
+                        <div class="report-title-academy">Universidad de Occidente • Quetzaltenango</div>
+                        <div class="report-title-main">Reporte Diagnóstico de Dinámica Territorial</div>
+                        <div style="margin-top: 5px; font-size: 0.8rem; font-style: italic; color: #555;">Área Metropolitana de Los Altos • Xela</div>
+                    </div>
+
+                    <div class="report-meta-grid">
+                        <div class="report-meta-item">
+                            <strong>Investigador Titular:</strong> Edwin Alberto Castillo Lepe<br>
+                            <strong>Especialidad:</strong> Economía y Urbanismo Espacial<br>
+                            <strong>Área de Estudio:</strong> Quetzaltenango, Guatemala (Nav10)
+                        </div>
+                        <div class="report-meta-item" style="text-align: right;">
+                            <strong>Fecha de Reporte:</strong> <span id="report-date">24/05/2026</span><br>
+                            <strong>Año Seleccionado:</strong> <span id="report-year" style="font-weight:800; color:#c0392b;">2025</span><br>
+                            <strong>Estado Territorial:</strong> Expansión Consolidada
+                        </div>
+                    </div>
+
+                    <div class="report-section-title">1. Resumen de Métricas de Expansión Urbana</div>
+                    <p style="font-size: 0.85rem; margin-bottom: 12px;">
+                        El análisis temporal computa el área de expansión de la mancha urbana densificada y proyecta el volumen demográfico del área metropolitana para el año de análisis correspondiente, comparándolo con los límites de saturación central:
+                    </p>
+
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Año Muestra</th>
+                                <th>Superficie Urbana (km²)</th>
+                                <th>Población Metropolitana (Hab)</th>
+                                <th>Densidad (Hab/km²)</th>
+                                <th>Estatus del Crecimiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2000 (Base)</td>
+                                <td>22.4</td>
+                                <td>182,100</td>
+                                <td>8,129</td>
+                                <td>Núcleo urbano concentrado</td>
+                            </tr>
+                            <tr>
+                                <td>2010 (Medio)</td>
+                                <td>43.8</td>
+                                <td>249,800</td>
+                                <td>5,703</td>
+                                <td>Conurbación periférica incipiente</td>
+                            </tr>
+                            <tr class="highlighted" id="report-row-dynamic">
+                                <td id="report-td-year">2025 (Actual)</td>
+                                <td id="report-td-area">78.4</td>
+                                <td id="report-td-pop">352,100</td>
+                                <td id="report-td-dens">4,491</td>
+                                <td>Expansión descentralizada activa</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="report-section-title">2. Diagnóstico y Dinámicas Detectadas</div>
+                    <div class="report-findings" style="font-size: 0.85rem;">
+                        <ul>
+                            <li><strong>Saturación de Casco Central (Núcleo Xela):</strong> Se observa una densificación extrema en el centro de Quetzaltenango (Zonas 1, 2 y 3). La falta de suelo disponible ha provocado un incremento drástico en los costos inmobiliarios, forzando la dispersión.</li>
+                            <li><strong>Desarrollo del Nodo Salcajá (Expansión Comercial):</strong> Conducido fuertemente por flujos financieros e inversión de remesas familiares, Salcajá se ha consolidado como un potente nodo comercial mayorista e industrial de enlace, absorbiendo dinámicas mercantiles del norte.</li>
+                            <li><strong>Conurbación de La Esperanza:</strong> Representa la principal válvula de escape habitacional residencial. El crecimiento se caracteriza por urbanizaciones horizontales periféricas, lo que ha generado una alta interdependencia y un intenso flujo de vehículos diario (movimiento pendular).</li>
+                        </ul>
+                    </div>
+
+                    <div class="report-section-title">3. Recomendaciones de Planificación Pública</div>
+                    <p style="font-size: 0.85rem;">
+                        Basado en el modelo de dinámica espacial, se sugiere prioritariamente: (a) El diseño de un sistema vial intermunicipal integrado entre Xela, Salcajá y La Esperanza para mitigar el embotellamiento en horas pico. (b) Regular las licencias de construcción en áreas agrícolas y forestales periféricas. (c) Descentralizar los servicios administrativos a subcentros urbanos planificados.
+                    </p>
+
+                    <div class="report-signatures">
+                        <div>
+                            <div class="signature-line"></div>
+                            <strong>Edwin Alberto Castillo Lepe</strong><br>
+                            Investigador Responsable
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-action btn-modal-cancel" data-action="close-report">Cancelar</button>
+                <button class="btn-modal-action btn-modal-primary" data-action="print-report">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Imprimir / Guardar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS CORE -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
+

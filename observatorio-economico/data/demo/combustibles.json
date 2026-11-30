@@ -1,0 +1,16 @@
+{
+  "slug": "combustibles",
+  "name": "Combustibles",
+  "description": "Precio demo de combustible regular.",
+  "unit": "GTQ/galón",
+  "period": "2026 DEMO",
+  "demo_value": 34.5,
+  "future_source": "MEM",
+  "data_status": "DEMO - no oficial",
+  "series": [
+    { "period": "Ene", "value": 33.8 },
+    { "period": "Feb", "value": 34.1 },
+    { "period": "Mar", "value": 34.3 },
+    { "period": "Abr", "value": 34.5 }
+  ]
+}

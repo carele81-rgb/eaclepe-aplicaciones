@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-GT" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="EACLepe">
+  <meta name="theme-color" content="#0d7c66">
+  <meta name="description" content="Observatorio Económico y Social de Guatemala - EACLepe. Dashboard de indicadores con sincronización API y datos DEMO marcados.">
+  <meta property="og:title" content="Observatorio Económico y Social de Guatemala">
+  <meta property="og:description" content="Dashboard EACLepe para indicadores económicos y sociales de Guatemala.">
+  <meta property="og:type" content="website">
+  <title>Observatorio Económico y Social de Guatemala | EACLepe</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "Observatorio Económico y Social de Guatemala",
+      "creator": { "@type": "Organization", "name": "EACLepe" },
+      "description": "Dashboard de indicadores económicos y sociales con datos DEMO y conexión preparada para API FastAPI.",
+      "inLanguage": "es-GT"
+    }
+  </script>
+</head>
+<body>
+  <div class="watermark" aria-hidden="true">EACLepe</div>
+  <header class="app-header">
+    <div class="brand-block">
+      <p class="eyebrow">EACLepe</p>
+      <h1>Observatorio Económico y Social de Guatemala</h1>
+      <p class="subtitle">Panel de indicadores económicos y sociales. Todo dato de ejemplo visible en esta fase está marcado como DEMO.</p>
+    </div>
+    <div class="header-actions">
+      <button class="theme-toggle" id="syncButton" type="button" aria-label="Sincronizar datos en tiempo real">
+        <span>↻</span>
+        <span id="syncLabel">Recargar datos</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar modo claro u oscuro">
+        <span id="themeIcon">☾</span>
+        <span id="themeLabel">Modo oscuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="notice" aria-label="Aviso de datos demo">
+      <strong>Datos DEMO.</strong>
+      Versión estática de consulta pública con instantáneas DEMO locales (no son estadísticas oficiales). La sincronización remota solo se activa cuando se configura explícitamente una API externa autorizada.
+      <span class="sync-status" id="syncStatus">Preparando sincronización.</span>
+    </section>
+
+    <section class="summary-grid" id="summaryGrid" aria-label="Resumen de indicadores"></section>
+
+    <section class="dashboard-layout">
+      <aside class="module-list" aria-label="Módulos del observatorio">
+        <h2>Módulos</h2>
+        <nav id="moduleNav"></nav>
+      </aside>
+
+      <section class="chart-panel" aria-label="Visualización del indicador seleccionado">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Indicador seleccionado</p>
+            <h2 id="activeTitle">Inflación</h2>
+          </div>
+          <span class="demo-badge" id="activeBadge">DEMO</span>
+        </div>
+        <p id="activeDescription" class="panel-description"></p>
+        <div class="chart-wrap">
+          <canvas id="indicatorChart" aria-label="Gráfica del indicador seleccionado" role="img"></canvas>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Firma EACLepe | Observatorio Económico y Social de Guatemala</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/chart-fallback.js?v=20261129-1"></script>
+  <script src="js/demo-data.js?v=20261129-1"></script>
+  <script src="js/app.js?v=20261129-1"></script>
+</body>
+</html>

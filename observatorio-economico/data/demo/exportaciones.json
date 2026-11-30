@@ -1,0 +1,16 @@
+{
+  "slug": "exportaciones",
+  "name": "Exportaciones",
+  "description": "Valor exportado demo.",
+  "unit": "millones USD",
+  "period": "2026 DEMO",
+  "demo_value": 1250,
+  "future_source": "Banguat / SAT",
+  "data_status": "DEMO - no oficial",
+  "series": [
+    { "period": "Ene", "value": 1120 },
+    { "period": "Feb", "value": 1180 },
+    { "period": "Mar", "value": 1210 },
+    { "period": "Abr", "value": 1250 }
+  ]
+}

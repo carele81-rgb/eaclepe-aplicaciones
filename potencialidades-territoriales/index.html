@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio de Potencialidades y Ordenamiento Territorial - Castillo Lepe</title>
+    
+    <!-- Metadatos de Autoría y SEO -->
+    <meta name="author" content="Edwin Alberto Castillo Lepe">
+    <meta name="copyright" content="Edwin Alberto Castillo Lepe">
+    <meta name="description" content="Estudio interactivo independiente de potencialidades naturales (minerales, hídricos, agroecológicos) y ordenamiento territorial para la microregión de Quetzaltenango. Desarrollado por Edwin Alberto Castillo Lepe.">
+    
+    <!-- Google Fonts: Outfit (Display) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- CDN de Leaflet y Leaflet Draw -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        /* --- STYLING DESIGN SYSTEM --- */
+        :root {
+            --bg-dark: #070413;
+            --bg-panel: rgba(14, 8, 30, 0.82);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-main: #f5f3f7;
+            --text-muted: #a69fbe;
+            
+            /* Colores temáticos geológicos */
+            --color-gold: #f1c40f;      /* Minerales y Canteras */
+            --color-blue: #00d2d3;      /* Recursos Hídricos */
+            --color-green: #10ac84;     /* Forestal y Agrícola */
+            --color-red: #ff5252;       /* Riesgos Naturales */
+            --color-purple: #9b59b6;    /* Ordenamiento Urbano */
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+        }
+
+        /* --- BASE STYLES & RESET --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            position: relative;
+        }
+
+        /* --- BACKGROUND GLOW ORBS --- */
+        .backdrop-orbs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 5;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.07;
+            animation: floatOrb 28s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--color-gold);
+            top: -15%;
+            left: 10%;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--color-blue);
+            bottom: -10%;
+            left: -5%;
+            animation-duration: 22s;
+        }
+
+        .orb-3 {
+            width: 550px;
+            height: 550px;
+            background: var(--color-green);
+            top: 35%;
+            right: -10%;
+            animation-duration: 25s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            55% { transform: translate(50px, -30px) scale(1.15); }
+            100% { transform: translate(-40px, 50px) scale(0.9); }
+        }
+
+        /* --- FULLSCREEN MAP --- */
+        #map {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* --- HEADER NAVIGATION BAR --- */
+        header {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 1750px;
+            height: 65px;
+            background: var(--bg-panel);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            z-index: 10;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-display);
+            font-weight: 850;
+            font-size: 1.28rem;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-blue) 50%, var(--color-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--color-gold);
+            fill: none;
+            filter: drop-shadow(0 0 5px rgba(241, 196, 15, 0.4));
+            stroke-width: 2.5px;
+        }
+
+        .author-badge {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            padding: 6px 18px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.01);
+        }
+
+        .author-badge span {
+            color: var(--color-gold);
+            font-weight: 700;
+            text-shadow: 0 0 6px rgba(241, 196, 15, 0.2);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-nav:hover {
+            background: rgba(241, 196, 15, 0.1);
+            border-color: var(--color-gold);
+            box-shadow: 0 0 15px rgba(241, 196, 15, 0.2);
+            color: var(--color-gold);
+        }
+
+        .btn-nav.active {
+            background: var(--color-gold);
+            color: #070413 !important;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.35);
+        }
+
+        /* --- DIAGNOSTIC SIDEBAR (LEFT) --- */
+        .sidebar-left {
+            position: absolute;
+            top: 95px;
+            left: 15px;
+            bottom: 20px;
+            width: 380px;
+            background: var(--bg-panel);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-glass);
+            border-radius: 22px;
+            z-index: 10;
+            box-shadow: var(--shadow-glow);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar-left::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar-left::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+
+        .select-municipal {
+            width: 100%;
+            background: rgba(18, 11, 36, 0.95);
+            border: 1px solid var(--border-glass);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .select-municipal:focus {
+            border-color: var(--color-gold);
+            box-shadow: 0 0 15px rgba(241, 196, 15, 0.2);
+        }
+
+        /* MUNICIPAL FICHA GRAPHICS */
+        .ficha-header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .ficha-title {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .ficha-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .metrics-pill-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .metric-pill {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .metric-pill-lbl {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-pill-val {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 750;
+            color: #fff;
+        }
+
+        /* DIAGNOSTIC CARDS */
+        .resource-card {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .resource-card:hover {
+            border-color: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .resource-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-weight: 750;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .resource-card-icon {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 6px currentColor;
+        }
+
+        .resource-card-desc {
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border-glass);
+            width: 100%;
+        }
+
+        /* --- PLANNING PANEL (RIGHT) --- */
+        .sidebar-right {
+            position: absolute;
+            top: 95px;
+            right: 15px;
+            bottom: 20px;
+            width: 390px;
+            background: var(--bg-panel);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--border-glass);
+            border-radius: 22px;
+            z-index: 10;
+            box-shadow: var(--shadow-glow);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar-right::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar-right::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+
+        /* APTITUDE CALCULATOR SLIDERS */
+        .calc-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .calc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calc-title {
+            font-family: var(--font-display);
+            font-weight: 750;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .suitability-badge {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 850;
+            color: var(--color-green);
+            text-shadow: 0 0 8px rgba(16, 172, 132, 0.3);
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .opt-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 5px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .opt-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--color-gold);
+            border: 1.5px solid var(--bg-dark);
+            box-shadow: 0 0 8px var(--color-gold);
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .opt-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .opt-slider.slider-green::-webkit-slider-thumb {
+            background: var(--color-green);
+            box-shadow: 0 0 8px var(--color-green);
+        }
+
+        .opt-slider.slider-red::-webkit-slider-thumb {
+            background: var(--color-red);
+            box-shadow: 0 0 8px var(--color-red);
+        }
+
+        /* DYNAMIC SUITABILITY DIAGNOSIS TEXT */
+        .suitability-diagnosis {
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px dashed rgba(255,255,255,0.06);
+            padding: 10px 12px;
+            border-radius: 10px;
+        }
+
+        /* ANALYTICS CHART BOX */
+        .chart-box {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* BOTTOM TRIGGER BUTTON */
+        .btn-action-bottom {
+            width: 100%;
+            background: linear-gradient(135deg, var(--color-gold) 0%, rgba(241, 196, 15, 0.75) 100%);
+            border: none;
+            border-radius: 12px;
+            color: #070413;
+            padding: 14px;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.25);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-action-bottom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(241, 196, 15, 0.4);
+        }
+
+        .btn-action-bottom svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5px;
+        }
+
+        /* MAP ICON MARKERS */
+        .custom-geo-marker {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            color: white;
+            font-weight: bold;
+            font-size: 10px;
+        }
+
+        /* --- REPORT GENERATOR MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(6, 3, 15, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-container {
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            background: #0f0b22;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .btn-close-modal {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 50%;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-close-modal:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .modal-body {
+            padding: 30px 40px;
+            overflow-y: auto;
+            flex: 1;
+            color: var(--text-main);
+        }
+
+        .report-sheet {
+            background: #fff;
+            color: #2c3e50;
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .report-header {
+            border-bottom: 3px double #2c3e50;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .report-title-academy {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .report-title-main {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: #1a252f;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .report-meta-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid #ecf0f1;
+            padding-bottom: 15px;
+        }
+
+        .report-meta-item strong {
+            color: #2c3e50;
+        }
+
+        .report-section-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #1a252f;
+            text-transform: uppercase;
+            border-bottom: 2px solid #f1c40f;
+            padding-bottom: 4px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.78rem;
+        }
+
+        .report-table th {
+            background: #2c3e50;
+            color: #fff;
+            text-align: left;
+            padding: 8px 10px;
+            font-weight: 700;
+        }
+
+        .report-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .report-table tr:nth-child(even) {
+            background: #fdfefe;
+        }
+
+        .report-text-p {
+            font-size: 0.82rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .report-signatures {
+            margin-top: 45px;
+            display: flex;
+            justify-content: flex-start;
+            text-align: center;
+            font-size: 0.78rem;
+        }
+
+        .signature-line {
+            border-top: 1px solid #95a5a6;
+            width: 220px;
+            padding-top: 6px;
+            margin-top: 30px;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .btn-modal-action {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-modal-cancel {
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .btn-modal-cancel:hover {
+            color: #fff;
+            border-color: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .btn-modal-primary {
+            background: var(--color-gold);
+            color: #070413;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
+        }
+
+        .btn-modal-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(241, 196, 15, 0.35);
+        }
+
+        /* Leaflet custom controls overriding */
+        .leaflet-bar {
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: none !important;
+            border-radius: 8px !important;
+            overflow: hidden;
+        }
+        .leaflet-bar a {
+            background: rgba(14, 8, 30, 0.9) !important;
+            color: #fff !important;
+            border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+        }
+        .leaflet-bar a:hover {
+            background: var(--color-gold) !important;
+            color: #000 !important;
+        }
+
+
+        /* --- ACCESSIBILITY AND RESPONSIVE IMPROVEMENTS --- */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .btn-nav:focus-visible,
+        .btn-action-bottom:focus-visible,
+        .btn-modal-action:focus-visible,
+        .btn-close-modal:focus-visible,
+        .select-municipal:focus-visible,
+        .opt-slider:focus-visible {
+            outline: 3px solid rgba(0, 210, 211, 0.8);
+            outline-offset: 3px;
+        }
+
+        .map-status {
+            position: absolute;
+            left: 50%;
+            bottom: 20px;
+            transform: translateX(-50%);
+            z-index: 12;
+            background: rgba(14, 8, 30, 0.88);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            padding: 8px 12px;
+            pointer-events: none;
+            box-shadow: var(--shadow-glow);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 1180px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+                background: #070413;
+            }
+
+            #map {
+                position: relative;
+                height: 58vh;
+                min-height: 420px;
+            }
+
+            header,
+            .sidebar-left,
+            .sidebar-right {
+                position: relative;
+                top: auto;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                width: calc(100% - 24px);
+                max-width: 760px;
+                margin: 12px auto;
+                transform: none;
+            }
+
+            header {
+                height: auto;
+                min-height: 72px;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .logo {
+                flex: 1 1 100%;
+            }
+
+            .author-badge,
+            .nav-buttons {
+                flex-wrap: wrap;
+            }
+
+            .map-status {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                transform: none;
+                width: calc(100% - 24px);
+                max-width: 760px;
+                margin: 10px auto;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .logo {
+                font-size: 1rem;
+                line-height: 1.2;
+            }
+
+            .author-badge,
+            .btn-nav,
+            .btn-action-bottom {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .metrics-pill-grid,
+            .report-meta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-pill[style*="grid-column"] {
+                grid-column: auto !important;
+            }
+
+            .modal-container {
+                width: calc(100% - 18px);
+                max-height: 92vh;
+                border-radius: 14px;
+            }
+
+            .modal-header,
+            .modal-footer {
+                padding: 16px;
+            }
+
+            .modal-body {
+                padding: 18px;
+            }
+
+            .report-sheet {
+                padding: 22px;
+            }
+
+            .report-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+
+        /* PRINT MEDIA LAYOUT */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            .modal-overlay, .modal-overlay.active {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                background: white !important;
+                visibility: visible !important;
+                backdrop-filter: none !important;
+            }
+            .modal-container {
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                max-height: 100% !important;
+                background: white !important;
+                visibility: visible !important;
+            }
+            .modal-body {
+                padding: 0 !important;
+                overflow: visible !important;
+                visibility: visible !important;
+            }
+            .report-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                visibility: visible !important;
+            }
+            .report-sheet * {
+                visibility: visible !important;
+            }
+            .modal-header, .modal-footer {
+                display: none !important;
+            }
+        }
+    
+        .pot-dark-tiles { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(75%); }
+    </style>
+</head>
+<body>
+
+    <!-- BACKDROP GLOW ORBS -->
+    <div class="backdrop-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- HEADER NAVIGATION BAR -->
+    <header role="banner">
+        <div class="logo">
+            <svg viewBox="0 0 24 24">
+                <polygon points="12 2 2 22 22 22 12 2"></polygon>
+                <circle cx="12" cy="13" r="3"></circle>
+            </svg>
+            <span>Estudio de Potencialidades y Ordenamiento Territorial</span>
+        </div>
+        
+        <!-- COVER AUTHOR BADGE -->
+        <div class="author-badge">
+            Investigador Responsable: <span>Edwin Alberto Castillo Lepe</span>
+        </div>
+
+        <div class="nav-buttons">
+            <button type="button" class="btn-nav active" id="btn-layers-res" onclick="toggleActiveLayer('resources')" aria-pressed="true">Recursos Naturales</button>
+            <button type="button" class="btn-nav" id="btn-layers-plan" onclick="toggleActiveLayer('zoning')" aria-pressed="false">Zonas Ordenamiento</button>
+            <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.1); margin: 0 4px;"></div>
+            <button type="button" class="btn-nav active" id="btn-map-dark" onclick="switchBaseMap('dark')" style="padding: 8px 10px;" aria-pressed="true">Oscuro</button>
+            <button class="btn-nav" id="btn-map-sat" onclick="switchBaseMap('sat')" style="padding: 8px 10px;">Satélite</button>
+        </div>
+    </header>
+
+    <!-- LEFT SIDEBAR (MUNICIPAL FICHA DIAGNOSTIC) -->
+    <div class="sidebar-left">
+        <div>
+            <span class="researcher-badge" style="color: var(--color-gold); background: rgba(241, 196, 15, 0.05); border-color: rgba(241, 196, 15, 0.2);">Estudio Microregional</span>
+            <h1 class="ficha-title" style="margin-top: 4px;">Diagnóstico Municipal</h1>
+            <p class="ficha-subtitle">Seleccione un municipio para desplegar su ficha de recursos y ordenamiento.</p>
+        </div>
+
+        <!-- MUNICIPAL SELECTOR -->
+        <label class="sr-only" for="municipalSelector">Seleccionar municipio</label><select class="select-municipal" id="municipalSelector" onchange="handleMunicipalChange(this.value)">
+            <option value="xela">Quetzaltenango (Casco Urbano)</option>
+            <option value="esperanza">La Esperanza</option>
+            <option value="salcaja">Salcajá</option>
+            <option value="olintepeque">Olintepeque</option>
+            <option value="cantel">Cantel</option>
+            <option value="almolonga">Almolonga</option>
+            <option value="sanmateo">San Mateo</option>
+            <option value="ostuncalco">San Juan Ostuncalco</option>
+        </select>
+
+        <div class="divider"></div>
+
+        <!-- MUNICIPAL METADATA GRID -->
+        <div class="metrics-pill-grid">
+            <div class="metric-pill">
+                <span class="metric-pill-lbl">Población Est.</span>
+                <span class="metric-pill-val" id="m-pop">185,400 hab</span>
+            </div>
+            <div class="metric-pill">
+                <span class="metric-pill-lbl">Superficie</span>
+                <span class="metric-pill-val" id="m-area">120 km²</span>
+            </div>
+            <div class="metric-pill" style="grid-column: span 2;">
+                <span class="metric-pill-lbl">Aptitud Principal</span>
+                <span class="metric-pill-val" id="m-aptitude" style="color: var(--color-gold);">Administrativo y Servicios</span>
+            </div>
+        </div>
+
+        <!-- RESOURCE CARDS -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+            <!-- MINERALS -->
+            <div class="resource-card">
+                <div class="resource-card-header" style="color: var(--color-gold);">
+                    <div class="resource-card-icon" style="background: var(--color-gold);"></div>
+                    Recursos Minerales y Canteras
+                </div>
+                <p class="resource-card-desc" id="m-minerals">Yacimientos abundantes de basaltos y andesitas en Cerro Quemado. Canteras activas de áridos para la construcción y arcillas.</p>
+            </div>
+
+            <!-- WATER -->
+            <div class="resource-card">
+                <div class="resource-card-header" style="color: var(--color-blue);">
+                    <div class="resource-card-icon" style="background: var(--color-blue);"></div>
+                    Recursos Hídricos y Fuentes
+                </div>
+                <p class="resource-card-desc" id="m-water">Zonas altas de bosque infiltrador. Acuíferos profundos que abastecen al casco urbano y paso del Río Xequijel.</p>
+            </div>
+
+            <!-- BIODIVERSITY & FOREST -->
+            <div class="resource-card">
+                <div class="resource-card-header" style="color: var(--color-green);">
+                    <div class="resource-card-icon" style="background: var(--color-green);"></div>
+                    Recurso Forestal y Suelos
+                </div>
+                <p class="resource-card-desc" id="m-forest">Suelos aluviales de alta capacidad en el valle. Bosques secos de pino en vertientes montañosas protegidas.</p>
+            </div>
+
+            <!-- ORDERING DIRECTIVES -->
+            <div class="resource-card" style="border-color: rgba(155, 89, 182, 0.15); background: rgba(155, 89, 182, 0.015);">
+                <div class="resource-card-header" style="color: var(--color-purple);">
+                    <div class="resource-card-icon" style="background: var(--color-purple);"></div>
+                    Directrices de Ordenamiento (POT)
+                </div>
+                <p class="resource-card-desc" id="m-zoning" style="color: #d1cde3;">Restringir la urbanización informal en laderas. Proteger los bosques de Cerro Quemado y delimitar el crecimiento vertical comercial.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR (SUITABILITY CALCULATOR & GRAPHICS) -->
+    <div class="sidebar-right">
+        <div>
+            <span class="researcher-badge" style="color: var(--color-green); background: rgba(16, 172, 132, 0.05); border-color: rgba(16, 172, 132, 0.2);">Cabina de Planificación</span>
+            <h2 class="ficha-title" style="margin-top: 4px;">Aptitud Territorial</h2>
+            <p class="ficha-subtitle">Simulador ponderado de idoneidad y capacidad de uso de suelo.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUITABILITY CALCULATOR WIDGET -->
+        <div class="calc-container">
+            <div class="calc-header">
+                <span class="calc-title">Aptitud Metropolitana</span>
+                <span class="suitability-badge" id="overallSuitabilityVal">Alta (78%)</span>
+            </div>
+
+            <!-- SLIDER 1: ENVIRONMENTAL -->
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span>Conservación Agrícola y Forestal</span>
+                    <span id="label-green">35%</span>
+                </div>
+                <input type="range" class="opt-slider slider-green" id="sliderGreen" min="0" max="100" value="35" oninput="recalculateSuitability()" aria-label="Conservación agrícola y forestal">
+            </div>
+
+            <!-- SLIDER 2: MINING / RESOURCES -->
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span>Desarrollo Industrial y Extractivo</span>
+                    <span id="label-gold">35%</span>
+                </div>
+                <input type="range" class="opt-slider" id="sliderGold" min="0" max="100" value="35" oninput="recalculateSuitability()" aria-label="Desarrollo industrial y extractivo">
+            </div>
+
+            <!-- SLIDER 3: RISKS MITIGATION -->
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span>Mitigación de Riesgos Geológicos</span>
+                    <span id="label-red">30%</span>
+                </div>
+                <input type="range" class="opt-slider slider-red" id="sliderRed" min="0" max="100" value="30" oninput="recalculateSuitability()" aria-label="Mitigación de riesgos geológicos">
+            </div>
+        </div>
+
+        <!-- SUITABILITY DIAGNOSIS TEXT -->
+        <div class="suitability-diagnosis" id="suitabilityDiagnosisText">
+            Priorización equilibrada: Permite un crecimiento urbano y extractivo moderado, salvaguardando las cuencas de recarga hídrica críticas de Siete Orejas y Almolonga.
+        </div>
+
+        <!-- EXPLORATORY DATA NOTICE -->
+        <div id="exploratoryDataNotice" style="font-size: 0.72rem; line-height: 1.4; color: #f6e58d; background: rgba(241, 196, 15, 0.08); border: 1px solid rgba(241, 196, 15, 0.25); border-radius: 10px; padding: 8px 10px;">
+            <strong>Nota metodológica:</strong> Los índices (0–100), cifras municipales y zonificaciones mostradas son <strong>referencias exploratorias y educativas</strong>; no sustituyen censos oficiales del INE ni catastros del MEM/SEGEPLAN.
+        </div>
+
+        <!-- ANALYTICS CHART BOX -->
+        <div class="chart-box">
+            <span class="calc-title" style="margin-bottom: 2px;">Potencial de Recursos Naturales</span>
+            <div style="position: relative; width: 100%; height: 130px;">
+                <canvas id="resourceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- EXPORT BUTTON -->
+        <button type="button" class="btn-action-bottom" onclick="openReportModal()">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor"></path><polyline points="14 2 14 8 20 8" stroke="currentColor"></polyline><line x1="16" y1="13" x2="8" y2="13" stroke="currentColor"></line><line x1="16" y1="17" x2="8" y2="17" stroke="currentColor"></line></svg>
+            Exportar Estudio Territorial
+        </button>
+    </div>
+
+    <!-- FULLSCREEN MAP CONTAINER -->
+    <div id="map" role="application" aria-label="Mapa interactivo de recursos naturales y zonas de ordenamiento territorial"></div><div class="map-status" id="mapStatus" aria-live="polite">Vista inicial: Quetzaltenango y microregión de Los Altos.</div>
+
+    <!-- --- REPORT GENERATOR MODAL --- -->
+    <div class="modal-overlay" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle" aria-hidden="true">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="reportModalTitle">Generador de Documentación Científica</h3>
+                <button type="button" class="btn-close-modal" onclick="closeReportModal()" aria-label="Cerrar reporte">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="report-sheet" id="reportPrintArea">
+                    <div class="report-header">
+                        <div class="report-title-academy">EACLepe • Laboratorio de Análisis Territorial (Herramienta Exploratoria Educativa)</div>
+                        <div class="report-title-main">Estudio del Potencial de Recursos Naturales y Ordenamiento Territorial</div>
+                        <div style="margin-top: 5px; font-size: 0.8rem; font-style: italic; color: #7f8c8d;">Análisis Microregional de los Municipios Aledaños a Quetzaltenango</div>
+                    </div>
+
+                    <div class="report-meta-grid">
+                        <div class="report-meta-item">
+                            <strong>Investigador Responsable:</strong> Edwin Alberto Castillo Lepe<br>
+                            <strong>Enfoque:</strong> Economía Geográfica y Análisis Territorial<br>
+                            <strong>Territorio de Estudio:</strong> Xela, La Esperanza, Salcajá, Olintepeque, Cantel, Almolonga, San Mateo y Ostuncalco
+                        </div>
+                        <div class="report-meta-item" style="text-align: right;">
+                            <strong>Fecha del Reporte:</strong> <span id="report-date">25/05/2026</span><br>
+                            <strong>Aptitud Seleccionada:</strong> <span id="report-suitability-lbl" style="font-weight: 800; color: #27ae60;">Equilibrada</span><br>
+                            <strong>Condición de Datos:</strong> Referencia exploratoria educativa (no oficial)
+                        </div>
+                    </div>
+
+                    <div class="report-section-title">1. Resumen Diagnóstico de Recursos por Municipio</div>
+                    <p class="report-text-p">
+                        El presente estudio evalúa las potencialidades de explotación de materias primas minerales volcánicas (áridos, piedra pómez, piedra cantera, arcillas alfareras y azufre), los recursos hídricos subterráneos/termales y los suelos agrícolas en el cinturón periférico metropolitano de Quetzaltenango:
+                    </p>
+
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Municipio</th>
+                                <th>Área (km²)</th>
+                                <th>Yacimiento Principal</th>
+                                <th>Recurso Hídrico Clave</th>
+                                <th>Directriz Crítica de Ordenamiento (POT)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Quetzaltenango</strong></td>
+                                <td>120</td>
+                                <td>Basalto y Andesita (Cerro Quemado)</td>
+                                <td>Acuíferos del valle aluvial</td>
+                                <td>Protección de bosques de Cerro Quemado y control de sprawl.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>La Esperanza</strong></td>
+                                <td>32</td>
+                                <td>Gravela y pómez fina</td>
+                                <td>Zonas de infiltración freática</td>
+                                <td>Frenar informalidad en pendientes de Siete Orejas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Salcajá</strong></td>
+                                <td>12</td>
+                                <td>Piedra Pómez (Pumita) masiva</td>
+                                <td>Cuenca alta del Río Samalá</td>
+                                <td>Establecer zonas logísticas de almacenamiento y corredor industrial.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Olintepeque</strong></td>
+                                <td>28</td>
+                                <td>Arcilla plástica y arena silícea</td>
+                                <td>Afluentes del Río Xequijel</td>
+                                <td>Preservar la llanura aluvial agrícola y zonificar laderas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cantel</strong></td>
+                                <td>37</td>
+                                <td>Piedra Cantera (Toba basáltica)</td>
+                                <td>Pozas termales y geotermia</td>
+                                <td>Control estricto de canteras (areneras) y del cauce del Samalá.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Almolonga</strong></td>
+                                <td>20</td>
+                                <td>Azufre nativo y basalto coloidal</td>
+                                <td>Manantiales de aguas termales</td>
+                                <td>Conservar el suelo andosol y mitigar riesgos de Cerro Quemado.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>San Mateo</strong></td>
+                                <td>20</td>
+                                <td>Depósitos piroclásticos sueltos</td>
+                                <td>Recarga acuífera Siete Orejas</td>
+                                <td>Ordenar el corredor vial y resguardar taludes boscosos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>San Juan Ostuncalco</strong></td>
+                                <td>44</td>
+                                <td>Arcilla Roja de alfarería</td>
+                                <td>Bosque alto infiltrador</td>
+                                <td>Proteger bosques reforestados de Pinabete en Siete Orejas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="report-section-title">2. Diagnóstico del Simulador Ponderado de Aptitud</div>
+                    <p class="report-text-p" id="report-suitability-desc">
+                        La configuración de ponderación actual prioriza un desarrollo equilibrado de los recursos. Se determina que la zona metropolitana de Los Altos posee una aptitud óptima de soporte urbano en el corredor de La Esperanza y Salcajá, pero exige restricciones severas de minería en Almolonga y Cantel debido a la vulnerabilidad hídrica y de taludes de la cuenca del Río Samalá y el domo volcánico Cerro Quemado.
+                    </p>
+
+                    <div class="report-section-title">3. Lineamientos y Conclusiones del Investigador</div>
+                    <p class="report-text-p">
+                        Se concluye que: (a) El recurso hídrico termal e hidrotermal de Almolonga y Cantel representa una potencialidad geotérmica y turística de primer nivel nacional, la cual debe regularse ambientalmente. (b) Las canteras de áridos son estratégicas, pero se exige el cese de areneras clandestinas en el Río Samalá para evitar sedimentaciones destructivas. (c) La conservación de los bosques de Pinabete y recarga freática en el Volcán Siete Orejas es innegociable para la sustentabilidad del suministro hídrico de la microregión entera.
+                    </p>
+
+                    <div class="report-signatures">
+                        <div>
+                            <div class="signature-line"></div>
+                            <strong>Edwin Alberto Castillo Lepe</strong><br>
+                            Investigador Responsable
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-modal-action btn-modal-cancel" onclick="closeReportModal()">Cancelar</button>
+                <button type="button" class="btn-modal-action btn-modal-primary" onclick="printReport()">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Imprimir / Guardar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS CORE -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script>
+        // --- DATASET MUNICIPAL DE RECURSOS Y PLANIFICACIÓN ---
+        const municipalData = {
+            xela: {
+                name: "Quetzaltenango (Xela)",
+                pop: "185,400 hab",
+                area: "120 km²",
+                aptitude: "Administrativo, Comercial y de Servicios",
+                minerals: "Yacimientos de basalto y andesita en faldas de Cerro Quemado. Explotación de agregados, arenas volcánicas e históricas canteras de piedra sillar gris.",
+                water: "Fuentes freáticas subterráneas en el valle. Zonas de recarga en bosques de Cerro Quemado y cuencas altas alimentadoras del Río Samalá.",
+                forest: "Bosques templados montañosos relictos de pino-encino. Alto impacto por expansión urbana sobre suelo fértil de andosol negro.",
+                zoning: "Priorizar ordenamiento de densidad vertical. Declarar área protegida el domo de Cerro Quemado y regular estrictamente las canteras en faldas colindantes.",
+                coords: [14.8550, -91.5050],
+                potentials: [90, 85, 45, 30, 40] // Pómez, Piedra/Arcilla, Agua/Termas, Suelos, Pinabete/Bosque
+            },
+            esperanza: {
+                name: "La Esperanza",
+                pop: "28,500 hab",
+                area: "32 km²",
+                aptitude: "Habitacional y Amortiguamiento Metropolitano",
+                minerals: "Depósitos piroclásticos sueltos de arena pómez y limos volcánicos útiles como rellenos estructurales y bloques de cemento.",
+                water: "Zona crítica de infiltración pluvial que alimenta los mantos acuíferos del valle de Quetzaltenango. Ausencia de ríos caudalosos superficiales.",
+                forest: "Bosque de pino-encino secundario en vertientes. Rápida conversión de fértiles terrenos agrícolas hacia complejos habitacionales horizontales.",
+                zoning: "Regular la expansión horizontal. Mitigar riesgos de deslizamiento en taludes boscosos colindantes al Volcán Siete Orejas.",
+                coords: [14.8720, -91.5620],
+                potentials: [65, 30, 75, 45, 55]
+            },
+            salcaja: {
+                name: "Salcajá",
+                pop: "19,800 hab",
+                area: "12 km²",
+                aptitude: "Logística Industrial, Comercio Mayorista y Textil",
+                minerals: "Depósitos masivos de Piedra Pómez (Pumita). Yacimientos activos de explotación minera a cielo abierto de alta pureza industrial.",
+                water: "Paso de la cuenca alta del Río Samalá. Vulnerabilidad hídrica por descargas industriales. Acuíferos someros de alta recarga.",
+                forest: "Zonas de matorrales y pastizales. Suelos agrícolas fértiles sometidos a gran presión por infraestructura comercial de remesas.",
+                zoning: "Implementar plantas de tratamiento industrial. Delimitar estrictamente el corredor logístico sobre la carretera CA-1 y restaurar riberas del Samalá.",
+                coords: [14.8810, -91.4550],
+                potentials: [95, 20, 50, 40, 25]
+            },
+            olintepeque: {
+                name: "Olintepeque",
+                pop: "34,200 hab",
+                area: "28 km²",
+                aptitude: "Agroecológica y Producción de Hortalizas",
+                minerals: "Yacimientos de arcillas de grano fino aptas para cerámica rústica y ladrilleras. Bancos de arena volcánica y balasto.",
+                water: "Riego intensivo alimentado por el Río Xequijel (cuenca del Samalá). Manantiales locales que abastecen a la población.",
+                forest: "Valle híper-fértil (suelo andosol coluvial enriquecido). Presencia de bosque mixto en pendientes con alto riesgo de erosión.",
+                zoning: "Resguardar la llanura fértil agrícola prohibiendo lotificaciones. Zonificar riesgos de inundación fluvial en las márgenes del Río Xequijel.",
+                coords: [14.8850, -91.5050],
+                potentials: [45, 50, 65, 90, 45]
+            },
+            cantel: {
+                name: "Cantel",
+                pop: "37,600 hab",
+                area: "37 km²",
+                aptitude: "Industrial, Geotérmica y Canteras de Piedra",
+                minerals: "Grandes depósitos de toba volcánica basáltica (piedra cantera) explotada para sillería constructiva. Potencial geotérmico activo.",
+                water: "Aguas termales profundas. Cruce estratégico del Río Samalá. Suministro local rico en minerales de origen hidrotermal.",
+                forest: "Suelos de media ladera. Bosques densos que actúan como sumidero hídrico metropolitano y protección de riberas.",
+                zoning: "Control y regularización obligatoria de canteras de piedra a cielo abierto. Mitigar riesgo de deslave de taludes y crecidas del Río Samalá.",
+                coords: [14.8120, -91.4580],
+                potentials: [40, 95, 80, 50, 65]
+            },
+            almolonga: {
+                name: "Almolonga",
+                pop: "18,200 hab",
+                area: "20 km²",
+                aptitude: "Agrícola Intensiva y Complejo Hidrotermal",
+                minerals: "Afloramientos de Azufre Nativo en zonas hidrotermales del domo Cerro Quemado. Canteras de andesita y basaltos coloidales.",
+                water: "Híper-abundancia de Manantiales Termales medicinales (Baño de las Flores, Los Vahos) y nacimientos de agua cristalina para riego.",
+                forest: "El «Huerto de Centroamérica». Suelos volcánicos andosoles de fertilidad extraordinaria con cultivos intensivos de ciclo rápido.",
+                zoning: "Prohibir totalmente la minería en el valle agrícola y áreas geotermales de Cerro Quemado. Controlar flujos de lodo y roca de taludes volcánicos.",
+                coords: [14.8150, -91.4980],
+                potentials: [20, 70, 95, 98, 60]
+            },
+            sanmateo: {
+                name: "San Mateo",
+                pop: "9,600 hab",
+                area: "20 km²",
+                aptitude: "Habitacional, Forestal y de Servicios Especiales",
+                minerals: "Áridos finos y cenizas volcánicas utilizadas para la fabricación de morteros y materiales de construcción livianos.",
+                water: "Cuenca alta infiltradora conectada al complejo del Volcán Siete Orejas. Manantiales locales de flujo estacional.",
+                forest: "Bosques densos en faldas de Siete Orejas. Suelos de aptitud forestal de alta fragilidad con recubrimiento de ceniza volcánica.",
+                zoning: "Establecer zona de veda habitacional en faldas altas por taludes inestables. Regular asentamientos en el eje vial intermunicipal.",
+                coords: [14.8620, -91.5850],
+                potentials: [70, 25, 75, 50, 78]
+            },
+            ostuncalco: {
+                name: "San Juan Ostuncalco",
+                pop: "44,500 hab",
+                area: "44 km²",
+                aptitude: "Conservación Ecológica y Artesanal Alfarera",
+                minerals: "Yacimientos ricos de Arcilla Arcillosa Roja utilizada históricamente para alfarería, tejas artesanales y ladrillos refractarios.",
+                water: "Zonas de bosque húmedo montañoso en faldas del Volcán Siete Orejas, vitales para la recarga hídrica de todo el Altiplano.",
+                forest: "Presencia crítica de bosques de Pinabete (Abies guatemalensis) en veda nacional. Suelos fértiles en altiplanicies altas.",
+                zoning: "Proteger estrictamente el hábitat del Pinabete. Estimular el uso sostenible del suelo arcilloso y ordenar el casco comercial urbano.",
+                coords: [14.8680, -91.6250],
+                potentials: [30, 85, 85, 70, 95]
+            }
+        };
+
+        // --- MAP SETUP ---
+        const mapStatus = document.getElementById('mapStatus');
+        const map = L.map('map', { zoomControl: false }).setView([14.8450, -91.5150], 12);
+        
+        const baseMaps = {
+            dark: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                className: 'pot-dark-tiles',
+                maxNativeZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }),
+            sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+            })
+        };
+
+        baseMaps.dark.addTo(map);
+        let activeBaseMap = 'dark';
+
+        function setPressedState(ids, activeId) {
+            ids.forEach(id => {
+                const control = document.getElementById(id);
+                if (!control) return;
+                control.classList.toggle('active', id === activeId);
+                control.setAttribute('aria-pressed', id === activeId ? 'true' : 'false');
+            });
+        }
+
+        function switchBaseMap(style) {
+            if (!baseMaps[style] || style === activeBaseMap) return;
+
+            map.removeLayer(baseMaps[activeBaseMap]);
+            baseMaps[style].addTo(map);
+            activeBaseMap = style;
+            setPressedState(['btn-map-dark', 'btn-map-sat'], `btn-map-${style}`);
+            mapStatus.innerText = `Mapa base activo: ${style === 'dark' ? 'oscuro' : 'satélite'}.`;
+        }
+
+        // --- DYNAMIC VECTOR LAYERS & SPATIAL DATA ---
+        const resourceLayerGroup = L.layerGroup().addTo(map);
+        const zoningLayerGroup = L.layerGroup().addTo(map);
+        let activeAnalysisTheme = 'resources'; // resources or zoning
+
+        // 1. ZONING POLYGONS (ORDERING)
+        const zoningPolygons = [
+            {
+                coords: [
+                    [14.840, -91.590], [14.850, -91.570], [14.820, -91.550], [14.810, -91.580]
+                ],
+                name: "Zona de Recarga Hídrica y Forestal (Siete Orejas)",
+                type: "green",
+                popup: "<b>ZOT-Recarga Forestal:</b> Bosque primario del Volcán Siete Orejas. Hábitat de Pinabete. ¡Prohibida la minería y urbanización!"
+            },
+            {
+                coords: [
+                    [14.825, -91.505], [14.825, -91.485], [14.805, -91.485], [14.805, -91.505]
+                ],
+                name: "Zona de Conservación Agrícola (Valle Almolonga)",
+                type: "green-light",
+                popup: "<b>ZOT-Conservación Agrícola:</b> Suelo andosol fértil del valle de Almolonga. Prioridad absoluta de seguridad alimentaria."
+            },
+            {
+                coords: [
+                    [14.810, -91.530], [14.810, -91.510], [14.795, -91.510], [14.795, -91.530]
+                ],
+                name: "Zona de Recarga Hídrica (Cerro Quemado)",
+                type: "blue-protection",
+                popup: "<b>ZOT-Recarga Hídrica:</b> Bosque templado de Cerro Quemado. Abastecimiento de manantiales termales y agua potable metropolitana."
+            },
+            {
+                coords: [
+                    [14.830, -91.445], [14.830, -91.435], [14.780, -91.450], [14.780, -91.465]
+                ],
+                name: "Zona de Riesgo Geológico y Ribera del Río Samalá",
+                type: "red-risk",
+                popup: "<b>ZOT-Riesgo Geológico:</b> Falla tectónica de Cantel y ribera inundable del Río Samalá. Restricciones severas de vivienda por deslaves."
+            },
+            {
+                coords: [
+                    [14.885, -91.575], [14.885, -91.550], [14.860, -91.550], [14.860, -91.575]
+                ],
+                name: "Zona de Expansión Urbana Controlada (La Esperanza Corridor)",
+                type: "purple-urban",
+                popup: "<b>ZOT-Desarrollo Urbano:</b> Corredor habitacional de amortiguamiento. Permite urbanización planificada de baja densidad."
+            },
+            {
+                coords: [
+                    [14.895, -91.470], [14.895, -91.440], [14.870, -91.440], [14.870, -91.470]
+                ],
+                name: "Zona de Expansión Logística e Industrial (Salcajá Corridor)",
+                type: "purple-urban",
+                popup: "<b>ZOT-Desarrollo Industrial:</b> Zona de amortiguamiento de Salcajá. Permite bodegas industriales y comercio mayorista."
+            }
+        ];
+
+        let leafletZoningLayers = [];
+
+        function renderZoningLayers() {
+            leafletZoningLayers = [];
+            zoningPolygons.forEach(zp => {
+                let color = 'var(--color-purple)';
+                if (zp.type === 'green') color = 'var(--color-green)';
+                else if (zp.type === 'green-light') color = '#2ecc71';
+                else if (zp.type === 'blue-protection') color = 'var(--color-blue)';
+                else if (zp.type === 'red-risk') color = 'var(--color-red)';
+                
+                const poly = L.polygon(zp.coords, {
+                    color: color,
+                    weight: 2,
+                    fillColor: color,
+                    fillOpacity: 0.15,
+                    dashArray: zp.type === 'red-risk' ? '6, 6' : '3, 3'
+                }).bindPopup(zp.popup);
+                
+                leafletZoningLayers.push({ layer: poly, type: zp.type });
+                poly.addTo(zoningLayerGroup);
+            });
+        }
+
+        // 2. RESOURCES MARKERS
+        const resourceMarkers = [
+            { c: [14.805, -91.515], name: "Cantera Cerro Quemado", type: "mineral", t: "Cantera Basalto", p: "Agregados rocosos y piedra gris." },
+            { c: [14.881, -91.445], name: "Depósito Pómez Salcajá", type: "mineral", t: "Mina Piedra Pómez", p: "Explotación masiva de pómez blanca." },
+            { c: [14.812, -91.465], name: "Cantera de Piedra Cantel", type: "mineral", t: "Toba Volcánica (Cantera)", p: "Tallado de piedra sillar arquitectónica." },
+            { c: [14.870, -91.635], name: "Yacimiento de Arcilla Ostuncalco", type: "mineral", t: "Mina de Arcilla Roja", p: "Arcillas artesanales de alfarería." },
+            { c: [14.812, -91.502], name: "Baños de Almolonga", type: "water", t: "Manantial Hidrotermal", p: "Aguas termales medicinales y geotermia." },
+            { c: [14.808, -91.455], name: "Termas de Zunil/Cantel", type: "water", t: "Afloramiento Geotérmico", p: "Pozas hidrotermales y energía limpia." },
+            { c: [14.845, -91.580], name: "Nacimientos Siete Orejas", type: "water", t: "Zona de Infiltración Freática", p: "Recarga de acuíferos de todo el valle." },
+            { c: [14.815, -91.492], name: "Horticultura de Almolonga", type: "soil", t: "Suelo Andosol Negro", p: "Cultivos intensivos de alta productividad." },
+            { c: [14.862, -91.615], name: "Bosque Protegido Pinabete", type: "forest", t: "Reserva de Pinabete (Abies)", p: "Bosque húmedo en veda estricta." }
+        ];
+
+        function renderResourceLayers() {
+            resourceMarkers.forEach(rm => {
+                let color = 'var(--color-gold)';
+                let char = 'M'; // Mineral
+                if (rm.type === 'water') { color = 'var(--color-blue)'; char = 'H'; } // Hídrico
+                else if (rm.type === 'soil') { color = 'var(--color-green)'; char = 'A'; } // Agro/Suelo
+                else if (rm.type === 'forest') { color = 'var(--color-green)'; char = 'F'; } // Forestal
+                
+                const customIcon = L.divIcon({
+                    className: 'custom-geo-icon',
+                    html: `<div class="custom-geo-marker" style="background:${color}; width:20px; height:20px; border-radius:50%; text-shadow:none;">${char}</div>`,
+                    iconSize: [20, 20]
+                });
+                
+                L.marker(rm.c, { icon: customIcon }).addTo(resourceLayerGroup)
+                    .bindPopup(`<b>${rm.name}</b><br>Tipo: ${rm.t}<br>Detalle: ${rm.p}`);
+            });
+        }
+
+        // --- LAYER TOGGLING ---
+        function toggleActiveLayer(theme) {
+            activeAnalysisTheme = theme;
+            setPressedState(['btn-layers-res', 'btn-layers-plan'], `btn-layers-${theme === 'resources' ? 'res' : 'plan'}`);
+            
+            if (theme === 'resources') {
+                map.addLayer(resourceLayerGroup);
+                map.removeLayer(zoningLayerGroup);
+                mapStatus.innerText = 'Capa activa: recursos naturales.';
+            } else {
+                map.addLayer(zoningLayerGroup);
+                map.removeLayer(resourceLayerGroup);
+                mapStatus.innerText = 'Capa activa: zonas de ordenamiento territorial.';
+            }
+        }
+
+        // Map setup
+        renderZoningLayers();
+        renderResourceLayers();
+        toggleActiveLayer('resources');
+
+        // --- MUNICIPAL DIAGNOSTIC CHANGE ---
+        let currentMunicipality = 'xela';
+        
+        function handleMunicipalChange(val) {
+            currentMunicipality = val;
+            const data = municipalData[val];
+            if (!data) return;
+            
+            // 1. Move map to focused municipal coordinates
+            map.setView(data.coords, 13);
+            
+            // 2. Load sidebar statistics & text
+            document.getElementById('m-pop').innerText = data.pop;
+            document.getElementById('m-area').innerText = data.area;
+            document.getElementById('m-aptitude').innerText = data.aptitude;
+            
+            document.getElementById('m-minerals').innerText = data.minerals;
+            document.getElementById('m-water').innerText = data.water;
+            document.getElementById('m-forest').innerText = data.forest;
+            document.getElementById('m-zoning').innerText = data.zoning;
+            
+            // 3. Update Chart.js data
+            updateChart(data.potentials);
+            
+            // Trigger temporary glowing highlight icon at destination
+            L.popup()
+                .setLatLng(data.coords)
+                .setContent(`<b>Diagnóstico Activado:</b> ${data.name}`)
+                .openOn(map);
+            mapStatus.innerText = `Diagnóstico municipal activo: ${data.name}.`;
+        }
+
+        // --- CHART.JS ANALYSIS INTEGRATION ---
+        let resourceChart = null;
+
+        function initChart() {
+            const ctx = document.getElementById('resourceChart').getContext('2d');
+            
+            resourceChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Pómez', 'Áridos/Arcilla', 'Agua/Termas', 'Suelos', 'Bosque/Pinabete'],
+                    datasets: [{
+                        data: municipalData.xela.potentials,
+                        backgroundColor: [
+                            '#f1c40f',
+                            '#f39c12',
+                            '#00d2d3',
+                            '#10ac84',
+                            '#2ecc71'
+                        ],
+                        borderWidth: 0,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#a69fbe',
+                                font: { size: 8.5, family: 'Inter' }
+                            }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.04)' },
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                color: '#a69fbe',
+                                font: { size: 8, family: 'Inter' }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChart(newData) {
+            if (!resourceChart) return;
+            resourceChart.data.datasets[0].data = newData;
+            resourceChart.update();
+        }
+
+        // --- DYNAMIC SPATIAL SUITABILITY CALCULATOR ---
+        function recalculateSuitability() {
+            // Get weights from sliders
+            let wGreen = parseInt(document.getElementById('sliderGreen').value);
+            let wGold = parseInt(document.getElementById('sliderGold').value);
+            let wRed = parseInt(document.getElementById('sliderRed').value);
+            
+            // Normalize weights dynamically so they always sum up to 100%
+            const sum = wGreen + wGold + wRed;
+            if (sum === 0) {
+                // Prevent division by zero
+                wGreen = 35; wGold = 35; wRed = 30;
+            } else {
+                wGreen = Math.round((wGreen / sum) * 100);
+                wGold = Math.round((wGold / sum) * 100);
+                wRed = 100 - wGreen - wGold; // ensure sum is exactly 100
+            }
+
+            // Update sliders labels
+            document.getElementById('label-green').innerText = `${wGreen}%`;
+            document.getElementById('label-gold').innerText = `${wGold}%`;
+            document.getElementById('label-red').innerText = `${wRed}%`;
+            
+            // Calculate a suitability index (0 - 100)
+            // Formulas based on planning logic
+            let suitabilityScore = 0;
+            let rating = "Moderada";
+            let color = "var(--color-gold)";
+            let diagnosis = "";
+
+            if (wGreen >= 50) {
+                // High conservation focus
+                suitabilityScore = 80 + (wGreen - 50) * 0.4 - (wGold * 0.2);
+                rating = "Alta Conservación";
+                color = "var(--color-green)";
+                diagnosis = "Priorización de Servicios Ecosistémicos: Excelente resguardo del acuífero y el pinabete. Restringe el desarrollo de infraestructura vial e industrial.";
+            } else if (wGold >= 50) {
+                // High exploitation focus
+                suitabilityScore = 55 - (wGold - 50) * 0.5 - (wRed * 0.1);
+                rating = "Desbalance Extractivo";
+                color = "var(--color-gold)";
+                diagnosis = "Enfoque Extractivista Industrial: Alta plusvalía inmediata por explotación de pómez y canteras, pero genera degradación hídrica severa del Samalá.";
+            } else if (wRed >= 50) {
+                // High risk mitigation focus
+                suitabilityScore = 70 + (wRed - 50) * 0.3 - (wGold * 0.1);
+                rating = "Mitigación Crítica";
+                color = "var(--color-red)";
+                diagnosis = "Zonificación de Alta Prevención: Máxima seguridad habitacional restringiendo la construcción en taludes y riberas, provocando escasez de suelo urbanizable.";
+            } else {
+                // Balanced planning (Default)
+                suitabilityScore = 75 + (wGreen * 0.1) + (wRed * 0.05);
+                rating = "Equilibrada";
+                color = "#2ecc71";
+                diagnosis = "Priorización Equilibrada (POT): Permite desarrollo logístico ordenado en Salcajá/La Esperanza, salvaguardando los valles agrícolas y áreas forestales críticas.";
+            }
+
+            // Update UI elements
+            const badge = document.getElementById('overallSuitabilityVal');
+            badge.innerText = `${rating} (${Math.round(suitabilityScore)}%)`;
+            badge.style.color = color;
+            badge.style.textShadow = `0 0 8px ${color}55`;
+            document.getElementById('suitabilityDiagnosisText').textContent = diagnosis;
+
+            // Dynamically alter Map Polygons Opacity based on weights!
+            leafletZoningLayers.forEach(item => {
+                if (item.type === 'green' || item.type === 'green-light') {
+                    // Environmental layers react to wGreen
+                    const opacity = 0.05 + (wGreen / 100) * 0.4;
+                    item.layer.setStyle({ fillOpacity: opacity, weight: 1.5 + (wGreen / 100) * 2 });
+                } else if (item.type === 'blue-protection') {
+                    // Water protection layers react to both green and red weights
+                    const opacity = 0.05 + ((wGreen + wRed) / 200) * 0.45;
+                    item.layer.setStyle({ fillOpacity: opacity, weight: 1.5 + (wRed / 100) * 2 });
+                } else if (item.type === 'red-risk') {
+                    // Risk layers react to wRed
+                    const opacity = 0.05 + (wRed / 100) * 0.55;
+                    item.layer.setStyle({ fillOpacity: opacity, weight: 1.5 + (wRed / 100) * 2.5 });
+                } else if (item.type === 'purple-urban') {
+                    // Urban layers react to wGold
+                    const opacity = 0.05 + (wGold / 100) * 0.35;
+                    item.layer.setStyle({ fillOpacity: opacity });
+                }
+            });
+
+            // Update values inside modal report dynamically
+            document.getElementById('report-suitability-lbl').innerText = rating;
+            document.getElementById('report-suitability-lbl').style.color = color;
+            const reportDescEl = document.getElementById('report-suitability-desc');
+            reportDescEl.textContent = '';
+            reportDescEl.append('La configuración de ponderación actual prioriza una directriz de ');
+            const strongEl = document.createElement('strong');
+            strongEl.textContent = `${rating} (${Math.round(suitabilityScore)}%)`;
+            reportDescEl.append(strongEl, `. Diagnóstico espacial (referencia exploratoria): ${diagnosis}`);
+        }
+
+        // --- REPORT ACADÉMICO MODAL LOGIC ---
+        function openReportModal() {
+            // Set current date formatted cleanly
+            const now = new Date();
+            const dateStr = `${now.getDate().toString().padStart(2,'0')}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getFullYear()}`;
+            document.getElementById('report-date').innerText = dateStr;
+
+            // Show Modal Overlay
+            const modal = document.getElementById('reportModal');
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            const closeButton = modal.querySelector('.btn-close-modal');
+            if (closeButton) closeButton.focus();
+        }
+
+        function closeReportModal() {
+            const modal = document.getElementById('reportModal');
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeReportModal();
+        });
+
+        // Initial setup calls
+        initChart();
+        recalculateSuitability();
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    </script>
+</body>
+</html>

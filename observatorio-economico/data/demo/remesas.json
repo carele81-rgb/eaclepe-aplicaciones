@@ -1,0 +1,16 @@
+{
+  "slug": "remesas",
+  "name": "Remesas",
+  "description": "Ingresos por remesas familiares de ejemplo.",
+  "unit": "millones USD",
+  "period": "2026 DEMO",
+  "demo_value": 1850,
+  "future_source": "Banguat",
+  "data_status": "DEMO - no oficial",
+  "series": [
+    { "period": "Ene", "value": 1710 },
+    { "period": "Feb", "value": 1765 },
+    { "period": "Mar", "value": 1810 },
+    { "period": "Abr", "value": 1850 }
+  ]
+}

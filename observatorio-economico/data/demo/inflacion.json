@@ -1,0 +1,16 @@
+{
+  "slug": "inflacion",
+  "name": "Inflación",
+  "description": "Variación general de precios. Serie de ejemplo no oficial.",
+  "unit": "%",
+  "period": "2026 DEMO",
+  "demo_value": 4.2,
+  "future_source": "Banguat / INE",
+  "data_status": "DEMO - no oficial",
+  "series": [
+    { "period": "Ene", "value": 3.8 },
+    { "period": "Feb", "value": 4.0 },
+    { "period": "Mar", "value": 4.1 },
+    { "period": "Abr", "value": 4.2 }
+  ]
+}

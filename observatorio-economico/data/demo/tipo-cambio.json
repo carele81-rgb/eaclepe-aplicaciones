@@ -1,0 +1,16 @@
+{
+  "slug": "tipo-cambio",
+  "name": "Tipo de cambio",
+  "description": "Referencia cambiaria de ejemplo para visualización.",
+  "unit": "GTQ/USD",
+  "period": "2026 DEMO",
+  "demo_value": 7.8,
+  "future_source": "Banguat",
+  "data_status": "DEMO - no oficial",
+  "series": [
+    { "period": "Ene", "value": 7.79 },
+    { "period": "Feb", "value": 7.8 },
+    { "period": "Mar", "value": 7.81 },
+    { "period": "Abr", "value": 7.8 }
+  ]
+}
