@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Favicon EACLepe">
-  <rect width="64" height="64" rx="12" fill="#0F1D2B"/>
-  <rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#D4AF67" stroke-width="2"/>
-  <text x="32" y="42" text-anchor="middle" fill="#D4AF67" font-family="Georgia,serif" font-size="30" font-weight="700">E</text>
+  <rect width="64" height="64" rx="14" fill="#0E2334"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#C8A86B" stroke-width="2"/>
+  <path d="M16 45 L32 16 L48 45 Z" fill="none" stroke="#1E5B63" stroke-width="2.5"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" fill="#F6F2EA">EA</text>
+  <line x1="18" y1="49" x2="46" y2="49" stroke="#C8A86B" stroke-width="2"/>
 </svg>

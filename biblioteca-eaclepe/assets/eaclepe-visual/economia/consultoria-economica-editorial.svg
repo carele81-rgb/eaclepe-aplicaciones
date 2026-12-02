@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Consultoría económica — Ilustración editorial EACLepe">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1D2C"/>
+      <stop offset="55%" stop-color="#132E43"/>
+      <stop offset="100%" stop-color="#163B48"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#C8A86B" stroke-width="0.6" opacity="0.10"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect x="28" y="28" width="1144" height="619" rx="14" fill="none" stroke="#C8A86B" stroke-width="1.4" opacity="0.45"/>
+  <rect x="28" y="28" width="12" height="619" rx="4" fill="#1E5B63"/>
+  <!-- Motivo geométrico editorial propio -->
+  <g opacity="0.92">
+    <path d="M680 460 L760 390 L835 415 L920 310 L1010 340 L1100 220" fill="none" stroke="#C8A86B" stroke-width="5" stroke-linecap="round"/><circle cx="760" cy="390" r="8" fill="#1E5B63" stroke="#C8A86B" stroke-width="2"/><circle cx="920" cy="310" r="8" fill="#1E5B63" stroke="#C8A86B" stroke-width="2"/><circle cx="1100" cy="220" r="10" fill="#C8A86B"/><rect x="700" y="420" width="28" height="70" rx="4" fill="#1E5B63" opacity="0.65"/><rect x="760" y="380" width="28" height="110" rx="4" fill="#1E5B63" opacity="0.8"/><rect x="820" y="350" width="28" height="140" rx="4" fill="#2A7A84" opacity="0.8"/><rect x="880" y="300" width="28" height="190" rx="4" fill="#C8A86B" opacity="0.75"/><rect x="940" y="270" width="28" height="220" rx="4" fill="#C8A86B" opacity="0.9"/>
+  </g>
+  <!-- Etiqueta editorial -->
+  <rect x="76" y="72" width="380" height="32" rx="16" fill="#0E2334" stroke="#1E5B63" stroke-width="1.2"/>
+  <text x="96" y="93" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#C8A86B">ECONOMÍA Y CONSULTORÍA</text>
+  <!-- Titular editorial -->
+  <text x="76" y="196" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="48" fill="#F6F2EA">Consultoría económica</text>
+  <text x="76" y="246" font-family="Georgia, serif" font-size="22" fill="#DCE5EC">Estudios técnicos, evaluación de proyectos y asesoría estratégica empresarial.</text>
+  <line x1="76" y1="286" x2="540" y2="286" stroke="#C8A86B" stroke-width="2" opacity="0.7"/>
+  <text x="76" y="328" font-family="Georgia, serif" font-style="italic" font-size="19" fill="#E9DEC9">«Comprender la realidad desde el conocimiento»</text>
+  <text x="76" y="362" font-family="Arial, sans-serif" font-size="14" letter-spacing="1.4" fill="#9BB3C4">QUETZALTENANGO, GUATEMALA · PROYECCIÓN LATINOAMERICANA Y UNIVERSAL</text>
+  <!-- Banda inferior con firma y sello institucional exclusivo de ilustración editorial propia -->
+  <rect x="76" y="538" width="1048" height="74" rx="10" fill="#0A1A27" fill-opacity="0.78" stroke="#C8A86B" stroke-opacity="0.35"/>
+  <g transform="translate(96, 550)">
+    <circle cx="25" cy="25" r="23" fill="#0E2334" stroke="#C8A86B" stroke-width="1.8"/>
+    <text x="25" y="31" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#F6F2EA">EA</text>
+  </g>
+  <text x="162" y="571" font-family="Georgia, serif" font-weight="700" font-size="18" fill="#F6F2EA">Edwin Alberto Castillo Lepe</text>
+  <text x="162" y="594" font-family="Arial, sans-serif" font-size="12.5" letter-spacing="1.4" fill="#C8A86B">EACLEPE · ILUSTRACIÓN EDITORIAL INSTITUCIONAL ORIGINAL</text>
+  <rect x="854" y="556" width="248" height="36" rx="18" fill="#1E5B63" fill-opacity="0.22" stroke="#1E5B63" stroke-width="1.2"/>
+  <text x="978" y="579" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#F6F2EA">SECCIÓN PROFESIONAL</text>
+</svg>
