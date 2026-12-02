@@ -1,1 +1,434 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biblioteca Digital EACLepe</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#142d43;font:16px system-ui,sans-serif}header{background:linear-gradient(120deg,#091827,#174b52);color:white;padding:48px max(5vw,20px);border-bottom:5px solid #d7b579}header a{color:#f0d9a7}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(30px,5vw,54px);margin:15px 0;color:#f0d9a7}main{max-width:1250px;margin:auto;padding:25px 4vw}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;background:white;padding:20px;border-radius:12px;border:1px solid #d6dedc}label{display:grid;gap:5px;font-size:13px;font-weight:bold}input,select,button{font:inherit;padding:10px;border:1px solid #a5b6b7;border-radius:6px;min-width:0;background:white;color:#142d43}button{cursor:pointer}a{color:#17636b}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b68b31;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.card{background:white;border:1px solid #d7dfdb;border-top:4px solid #247783;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}.card h2{font-size:21px;line-height:1.35;margin:0;overflow-wrap:anywhere}.meta{font-size:12px;color:#496777;text-transform:uppercase;letter-spacing:.5px}.note{font-size:13px;color:#59636a}.cta{margin-top:auto;font-weight:bold}footer{padding:24px;text-align:center;background:#142d43;color:white}@media(max-width:800px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:480px){.filters{grid-template-columns:1fr}}body{background:#101b24;color:#e7edf0}header{padding:32px max(5vw,20px)}main{max-width:1440px}.filters,.card{background:#182a35;color:#e7edf0;border-color:#344b58}.card{border-top:3px solid #36a5a5}.card h2{color:#f0dfb6}.meta,.note{color:#b9cbd1}a{color:#8ce1e6}input,select,button{background:#10212c;color:#e7edf0;border-color:#55717d}.collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 25px}.collections button{text-align:left;padding:14px}.collections button[aria-pressed=true]{border-color:#e2c17c;color:#f0d9a7}.collections small{display:block;color:#b9cbd1;margin-top:6px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:12px;background:#254653;padding:4px 8px;border-radius:20px}.recent header,.recent footer,.recent .filters,.recent .collections,.recent #collections-title,.recent #intro,.recent #count,.recent #editorial,.recent #sync-status{display:none}.recent main{padding:8px}.recent .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recent .card h2{font-size:17px}.recent .card{padding:12px}.recent .tags,.recent .note{display:none}@media(max-width:650px){.recent .grid{grid-template-columns:1fr}.recent .card{gap:4px}}details{margin:24px 0;color:#b9cbd1} </style></head><body><header><a href="https://edwinalbertocastillo.blogspot.com/">← Portal EACLepe</a><h1>Biblioteca Académica y Editorial</h1><p>Patrimonio intelectual digital · Publicaciones actuales y recursos históricos</p></header><main><p id="intro">Explora las publicaciones, materiales docentes y documentos del patrimonio intelectual EACLepe.</p><h2 id="collections-title">Colecciones temáticas</h2><nav class="collections" id="collections" aria-label="Colecciones"></nav><div class="filters"><label>Buscar título o tema<input id="q" type="search" placeholder="Ej. cosmovisión"></label><label>Área<select id="area"><option value="">Todas</option></select></label><label>Año<select id="year"><option value="">Todos</option></select></label><label>Tipo<select id="tipo"><option value="">Todos</option><option>Entrada</option><option>Página</option></select></label><button id="reset">Restablecer filtros</button></div><p id="sync-status" role="status"></p><p id="count" role="status"></p><div id="cards" class="grid"></div><details id="editorial"><summary>Criterios editoriales y procedencia</summary><p>El catálogo conserva los enlaces originales de Blogger. Las categorías son editoriales; la autoría se consulta en cada documento original. Las fichas no atribuyen automáticamente al titular del blog los materiales de terceros.</p></details><noscript>Activa JavaScript o consulta el <a href="https://edwinalbertocastillo.blogspot.com/search">archivo original</a>.</noscript></main><footer>EACLepe · Conservación y divulgación del conocimiento</footer><script>let data=[{"id": "EACL-post-7286494367931778929", "titulo": "Tec de Inves Doc.", "fecha": "2022-03-22", "area": "Educación e investigación", "tipo": "Página", "url": "https://edwinalbertocastillo.blogspot.com/p/tec-de-inves-doc.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-745214550907259019", "titulo": "Economía Politica", "fecha": "2020-01-27", "area": "Educación e investigación", "tipo": "Página", "url": "https://edwinalbertocastillo.blogspot.com/p/economia-politica.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-8843701855678227755", "titulo": "MICROECONOMIA", "fecha": "2019-07-17", "area": "Educación e investigación", "tipo": "Página", "url": "https://edwinalbertocastillo.blogspot.com/p/microecnomia.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-7460130950487320615", "titulo": "Problemas socioeconomicos", "fecha": "2018-12-28", "area": "Economía y desarrollo", "tipo": "Página", "url": "https://edwinalbertocastillo.blogspot.com/p/problemas-socioeconomicos_9.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-8105282869089614195", "titulo": "Problemas socioeconomicos", "fecha": "2018-12-11", "area": "Economía y desarrollo", "tipo": "Página", "url": "https://edwinalbertocastillo.blogspot.com/p/problemas-socioeconomicos.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-386491478761911795", "titulo": "Algunos elementos sobre la inseguridad y la violencia, en referencia a la situación de la ciudad de Quetzaltenango.", "fecha": "2018-10-15", "area": "Política, derecho y sociedad", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2018/10/algunos-elementos-sobre-la-inseguridad.html", "fuente_relacionada": "", "nota": "Título recuperado del cuerpo. Autoría intelectual no auditada."}, {"id": "EACL-post-5382872443225768655", "titulo": "Proyectos", "fecha": "2018-10-13", "area": "Recursos y proyectos", "tipo": "Página", "url": "https://edwinalbertocastillo.blogspot.com/p/proyectos.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-8636502988607194748", "titulo": "Vídeos  y libros e infopr", "fecha": "2017-07-21", "area": "Recursos y proyectos", "tipo": "Página", "url": "https://edwinalbertocastillo.blogspot.com/p/videos-y-libros-e-informaicion.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-5862677360649615297", "titulo": "VIDEOS", "fecha": "2016-04-28", "area": "Recursos y proyectos", "tipo": "Página", "url": "https://edwinalbertocastillo.blogspot.com/p/videos.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-8600473092252185668", "titulo": "La medición del desarrollo y la prosperidad de un país. Guatemala", "fecha": "2013-11-10", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2013/11/la-medicion-del-desarrollo-y-la.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-7778930089453720139", "titulo": "PARTICIPACIÓN Y REFORMA UNIVERSITARIA: CENTROS UNIVERSITARIOS", "fecha": "2013-09-10", "area": "Educación e investigación", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2013/09/participacion-y-reforma-universitaria_10.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-8077965172861104494", "titulo": "¿Como los humanos nos condicionamos? y el síndrome de Salomón.", "fecha": "2013-05-20", "area": "Filosofía, ciencia y pensamiento", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2013/05/como-los-humanos-nos-condicionamos-y-el.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-1940941123688211332", "titulo": "EL INDICE DE DESARROLLO HUMANO AÑO 2013", "fecha": "2013-03-18", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2013/03/el-indice-de-desarrollo-humano-ano-2013.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-7922885949715706435", "titulo": "RANKING DE UNIVERSIDADES DE AMÉRICA LATINA, AÑO 2012", "fecha": "2013-03-04", "area": "Educación e investigación", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2013/03/ranking-de-universidades-de-america.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-3497845752818093441", "titulo": "RANKING DE UNIVERSIDADES A NIVEL MUNDIAL", "fecha": "2013-01-30", "area": "Educación e investigación", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2013/01/ranking-de-universidades-nivel-mundial.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-2385299126821164787", "titulo": "Finitud de recursos y compulsión consumista capitalista.", "fecha": "2012-07-16", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2012/07/finitud-de-recursos-y-compulsion.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-522162809882467369", "titulo": "¡NO ESTAMOS SOLOS EN ESTE VASTO UNIVERSO¡", "fecha": "2012-04-02", "area": "Filosofía, ciencia y pensamiento", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2012/04/no-estamos-solos-en-este-vasto-universo.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-1588836168862808879", "titulo": "LIBERTAD", "fecha": "2011-10-16", "area": "Política, derecho y sociedad", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/10/libertad.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-872079232701160516", "titulo": "DE POLITICOS Y POLITIQUEROS", "fecha": "2011-10-05", "area": "Política, derecho y sociedad", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/10/de-politicos-y-politiqueros_05.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-6226773155260825423", "titulo": "LEGITIMIDAD vrs REPRESENTAVIDAD", "fecha": "2011-09-13", "area": "Política, derecho y sociedad", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/09/legitimidad-vrs-representavidad_6843.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-1070944769219129748", "titulo": "Y AHORA MAS DE LO MISMO", "fecha": "2011-09-12", "area": "Política, derecho y sociedad", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/09/y-ahora-mas-de-lo-mismo.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-1707001832175024572", "titulo": "COMUNICADO ELECCIONES 2011, GUATEMALA CALICANTO", "fecha": "2011-09-05", "area": "Política, derecho y sociedad", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/09/comunicado-elecciones-2011-guatemala.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-8885714305837647680", "titulo": "COMUNICADO BAUER PAIZ, CALICANTO", "fecha": "2011-07-12", "area": "Política, derecho y sociedad", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/07/comunicado-bauer-paiz-calicanto.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-3596402492086492697", "titulo": "Proyecciones de poblacion Centro America", "fecha": "2011-06-19", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/06/proyecciones-de-poblacion-centro.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-2001902256501270251", "titulo": "Estadisticas Economicas Guatemala 2005 - 2011", "fecha": "2011-06-13", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/06/estadisticas-economicas-guatemala-2005.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-7157490057388689742", "titulo": "EL CALENDARIO SAGRADO MAYA Y SU INFLUENCIA EN LA REPARTICIÓN DE ACTIVIDADES HUMANAS.", "fecha": "2011-05-31", "area": "Cultura y cosmovisión maya", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/05/el-calendario-sagrado-maya-y-su.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-5686127501918019315", "titulo": "ESPACIO Y TIEMPO EN EL PENSAMIENTO MAYA.", "fecha": "2011-05-29", "area": "Cultura y cosmovisión maya", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/05/espacio-y-tiempo-en-el-pensamiento-maya.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-5527399279512257179", "titulo": "UNA APROXIMACION A LOS FUNDAMENTOS DE LA COSMOVISION MAYA", "fecha": "2011-05-26", "area": "Cultura y cosmovisión maya", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/05/una-aproximacion-los-fundamentos-de-la.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-2005476590681066441", "titulo": "RANKING DE UNIVERSIDADES GUATEMALA", "fecha": "2011-04-04", "area": "Educación e investigación", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/04/ranking-de-universidades-guatemala_04.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-1068088583274342988", "titulo": "RANKING DE UNIVERSIDADES CENTRO AMERICA", "fecha": "2011-04-04", "area": "Educación e investigación", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/04/ranking-de-universidades-centro-america.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-3953976054777394598", "titulo": "PIB MUNDIAL AÑO 2010", "fecha": "2011-03-16", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/03/pib-mundial-ano-2010_5647.html", "fuente_relacionada": "", "nota": "Título repetido; original conservado. Autoría intelectual no auditada."}, {"id": "EACL-post-7537882993833415423", "titulo": "PIB MUNDIAL AÑO 2010", "fecha": "2011-03-16", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/03/pib-mundial-ano-2010_2928.html", "fuente_relacionada": "", "nota": "Título repetido; original conservado. Autoría intelectual no auditada."}, {"id": "EACL-post-8615307203237882863", "titulo": "PIB MUNDIAL AÑO 2010", "fecha": "2011-03-16", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/03/pib-mundial-ano-2010_16.html", "fuente_relacionada": "", "nota": "Título repetido; original conservado. Autoría intelectual no auditada."}, {"id": "EACL-post-8108472858140919253", "titulo": "PIB MUNDIAL AÑO 2010", "fecha": "2011-03-16", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/03/pib-mundial-ano-2010.html", "fuente_relacionada": "", "nota": "Título repetido; original conservado. Autoría intelectual no auditada."}, {"id": "EACL-post-4006217573615741585", "titulo": "CARGADOR MAYA DEL AÑO 2011", "fecha": "2011-03-16", "area": "Cultura y cosmovisión maya", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/03/cargador-maya-del-ano-2011_16.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-7014886093415033581", "titulo": "Gramscimanía: Datos sobre la economía china", "fecha": "2011-03-13", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2011/03/gramscimania-datos-sobre-la-economia.html", "fuente_relacionada": "http://gramscimania.blogspot.com/2011/03/datos-sobre-la-economia-china.html", "nota": "Fuente externa enlazada. Autoría intelectual no auditada."}, {"id": "EACL-post-2379037261687471982", "titulo": "CARGADOR MAYA DEL AÑO 2010", "fecha": "2009-12-31", "area": "Cultura y cosmovisión maya", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2009/12/cargador-del-maya-del-ano-2010.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-1992882356910188172", "titulo": "EL TROYANO CONSTITUCIONAL", "fecha": "2009-11-02", "area": "Política, derecho y sociedad", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2009/11/el-troyano-constitucional.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}, {"id": "EACL-post-5625533042350149363", "titulo": "Algunos apuntes; para comprender la actual crisis económica de Estados Unidos.", "fecha": "2009-04-22", "area": "Economía y desarrollo", "tipo": "Entrada", "url": "https://edwinalbertocastillo.blogspot.com/2009/04/algunos-apuntes-para-comprender-la.html", "fuente_relacionada": "", "nota": "Autoría intelectual no auditada."}];const descriptions={"EACL-post-386491478761911795": "Analiza la inseguridad y la violencia en Quetzaltenango como fenómenos multicausales, considerando dimensiones psicológicas, biológicas, económicas, sociales y culturales.", "EACL-post-5625533042350149363": "Examina la crisis económica estadounidense a partir de los fundamentos clásicos, neoclásicos, monetaristas y keynesianos.", "EACL-post-5686127501918019315": "Explora el significado del Sol, los rumbos cardinales y la cruz cósmica en la concepción maya del espacio y el tiempo.", "EACL-post-7778930089453720139": "Examina la participación de los centros universitarios en la reforma y en los órganos de decisión de la Universidad de San Carlos de Guatemala.", "EACL-post-8600473092252185668": "Compara la medición de la prosperidad mediante producción, ingreso por habitante y desarrollo humano, con especial atención a Guatemala."};const authors={"EACL-post-386491478761911795": "Edwin Alberto Castillo Lepe", "EACL-post-5625533042350149363": "Edwin Alberto Castillo Lepe", "EACL-post-5686127501918019315": "Edwin Alberto Castillo Lepe", "EACL-post-7778930089453720139": "Edwin Alberto Castillo Lepe"};const recent=new URLSearchParams(location.search).get("modo")==="recientes";if(recent)document.body.classList.add("recent");const $=id=>document.getElementById(id);const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();function initFilters(){for(const [id,values] of [['area',data.flatMap(x=>x.areas||[x.area])],['year',data.map(x=>x.fecha.slice(0,4)).sort().reverse()]])for(const v of new Set(values)){const o=document.createElement('option');o.value=v;o.textContent=v;$(id).append(o)}}function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}function collections(){const areas=[...new Set(data.flatMap(x=>x.areas||[x.area]))].sort();const nav=$('collections');nav.replaceChildren();for(const area of ['',...areas]){const b=el('button',area||'Todas las colecciones');b.type='button';b.setAttribute('aria-pressed',String($('area').value===area));b.append(el('small',String(area?data.filter(x=>(x.areas||[x.area]).includes(area)).length:data.length)+' documentos'));b.onclick=()=>{$('area').value=area;render()};nav.append(b)}}function render(){const a=$('area').value,y=$('year').value,t=$('tipo').value,q=norm($('q').value.trim());collections();let result=data.filter(x=>(!a||(x.areas||[x.area]).includes(a))&&(!y||x.fecha.startsWith(y))&&(!t||x.tipo===t)&&norm(x.titulo+' '+(x.areas||[x.area]).join(' ')+' '+(x.etiquetas||[]).join(' ')).includes(q));if(recent)result=result.filter(x=>x.tipo==='Entrada').slice(0,3);$('count').textContent=result.length+' de '+data.length+' documentos';$('cards').replaceChildren();for(const x of result){const c=el('article','','card');c.append(el('div',x.area+' · '+x.fecha+' · '+x.tipo,'meta'),el('h2',x.titulo));if(authors[x.id])c.append(el('div',authors[x.id],'meta'));if(descriptions[x.id])c.append(el('p',descriptions[x.id],'note'));if(x.etiquetas?.length){const tags=el('div','','tags');for(const tag of x.etiquetas.slice(0,5))tags.append(el('span',tag));c.append(tags)}const l=el('a','Consultar documento original →','cta');if(recent)l.target='_top';l.href=x.url;c.append(l);if(x.fuente_relacionada){const f=el('a','Fuente externa registrada');f.href=x.fuente_relacionada;c.append(f)}$('cards').append(c)}}for(const id of ['area','year','tipo','q'])$(id).addEventListener('input',render);$('reset').onclick=()=>{for(const id of ['area','year','tipo','q'])$(id).value='';render()};async function start(){try{const r=await fetch('./catalogo.json',{cache:'no-cache'});if(!r.ok)throw Error();const v=await r.json();if(!Array.isArray(v)||!v.length)throw Error();data=v;}catch{document.getElementById('sync-status').textContent='Mostrando copia histórica local; no se pudo consultar el catálogo dinámico.';}initFilters();const requested=new URLSearchParams(location.search).get('area');if(requested&&[...$('area').options].some(o=>o.value===requested))$('area').value=requested;render()}start();</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230F1D2B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23D4AF67'%3EE%3C/text%3E%3C/svg%3E">
+  <title>Biblioteca Académica y Editorial — EACLepe</title>
+  <meta name="description" content="Catálogo dinámico de la Biblioteca Académica y Editorial EACLepe. Publicaciones, materiales docentes y patrimonio intelectual digital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --c-navy: #0F1D2B;
+      --c-navy-deep: #09131D;
+      --c-ivory: #F7F4EE;
+      --c-paper: #FFFFFF;
+      --c-stone: #ECE6DA;
+      --c-rule: rgba(15, 29, 43, 0.14);
+      --c-rule-strong: rgba(15, 29, 43, 0.28);
+      --c-gold: #D4AF67;
+      --c-gold-ink: #7A5B1F;
+      --c-teal: #56BAC5;
+      --c-teal-ink: #115B63;
+      --c-ink: #0F1D2B;
+      --c-ink-muted: #3A4654;
+      --c-light: #F7F4EE;
+      --c-light-muted: #C9D4DE;
+      --disc-economia: #0E4D64; --disc-economia-soft: #E8F3F7;
+      --disc-derecho: #6E232E;  --disc-derecho-soft: #F7ECED;
+      --disc-ciencia: #1D4D3E;  --disc-ciencia-soft: #EBF4F0;
+      --disc-educacion: #1A365D;--disc-educacion-soft: #ECF1F8;
+      --disc-maya: #164E43;     --disc-maya-soft: #E8F3F0;
+      --font-serif: 'Newsreader', Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      --container: 1320px;
+      --gutter: clamp(1rem, 3.2vw, 2.5rem);
+      --ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--c-navy-deep); -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--font-sans); font-size: 1rem; line-height: 1.62; color: var(--c-ink); background: var(--c-ivory); overflow-x: clip; }
+    a { color: var(--c-teal-ink); text-underline-offset: 0.2em; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--c-teal-ink); outline-offset: 3px; border-radius: 2px; }
+    .surface-dark a:focus-visible, .site-footer a:focus-visible { outline-color: var(--c-gold); }
+    .skip-link { position: absolute; top: -120px; left: 1rem; z-index: 999; padding: 0.7rem 1.1rem; background: var(--c-gold); color: var(--c-navy); font-weight: 700; text-decoration: none; border-radius: 4px; }
+    .skip-link:focus { top: 0.75rem; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; margin-top: 0; overflow-wrap: break-word; }
+
+    /* Cabecera editorial compacta */
+    .masthead { position: sticky; top: 0; z-index: 80; background: rgba(255,255,255,0.98); border-bottom: 1px solid var(--c-rule); }
+    .masthead__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; padding-block: 0.72rem; }
+    .brand { display: inline-flex; align-items: baseline; gap: 0.65rem; text-decoration: none; color: var(--c-navy); }
+    .brand strong { font-family: var(--font-serif); font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -0.02em; }
+    .brand strong span { color: var(--c-gold-ink); }
+    .brand small { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-ink-muted); border-left: 1px solid var(--c-rule-strong); padding-left: 0.65rem; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.88rem; font-weight: 600; }
+    .top-nav a { color: var(--c-ink-muted); text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+    .top-nav a:hover, .top-nav a[aria-current="page"] { color: var(--c-navy); border-bottom-color: var(--c-gold-ink); }
+
+    /* Hero de Biblioteca */
+    .lib-hero { background: linear-gradient(130deg, var(--c-navy) 0%, #143248 100%); color: var(--c-light); border-bottom: 3px solid var(--c-gold); padding-block: clamp(1.75rem, 4vw, 3rem); }
+    .lib-hero__back { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--c-gold); font-weight: 700; font-size: 0.88rem; text-decoration: none; margin-bottom: 0.7rem; }
+    .lib-hero__back:hover { text-decoration: underline; }
+    .eyebrow { display: block; font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--c-gold); margin-bottom: 0.45rem; }
+    .lib-hero h1 { font-size: clamp(1.8rem, 3.5vw, 2.7rem); line-height: 1.15; color: var(--c-light); margin-bottom: 0.5rem; }
+    .lib-hero p { color: var(--c-light-muted); max-width: 66ch; margin: 0; }
+
+    /* Cuerpo */
+    main { padding-block: clamp(1.5rem, 3.2vw, 2.75rem); }
+    .collections-title { font-size: 1.2rem; color: var(--c-navy); margin-bottom: 0.75rem; }
+    .collections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); gap: 0.7rem; margin-bottom: 1.35rem; }
+    .collections button { text-align: left; padding: 0.8rem 0.95rem; background: var(--c-paper); border: 1.5px solid var(--c-rule); border-radius: 4px; cursor: pointer; display: flex; flex-direction: column; gap: 0.25rem; transition: border-color var(--ease), background-color var(--ease); }
+    .collections button:hover { border-color: var(--c-teal-ink); }
+    .collections button strong { font-size: 0.9rem; color: var(--c-navy); line-height: 1.25; }
+    .collections button small { font-family: var(--font-mono); font-size: 0.76rem; color: var(--c-ink-muted); }
+    .collections button[aria-pressed="true"] { background: var(--c-navy); border-color: var(--c-navy); }
+    .collections button[aria-pressed="true"] strong { color: var(--c-gold); }
+    .collections button[aria-pressed="true"] small { color: var(--c-light-muted); }
+
+    .filters { background: var(--c-paper); border: 1px solid var(--c-rule); border-radius: 4px; padding: 1.1rem; display: grid; grid-template-columns: 2fr 1.2fr 0.85fr 0.85fr auto; gap: 0.8rem; align-items: end; margin-bottom: 1.15rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+    .field label { font-size: 0.78rem; font-weight: 700; color: var(--c-navy); }
+    .field input, .field select { width: 100%; min-width: 0; font: inherit; padding: 0.56rem 0.72rem; border: 1.5px solid var(--c-rule-strong); border-radius: 4px; background: var(--c-ivory); color: var(--c-ink); font-size: 0.9rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.56rem 0.95rem; font: inherit; font-size: 0.86rem; font-weight: 700; border-radius: 4px; border: 1.5px solid var(--c-rule-strong); background: var(--c-paper); color: var(--c-navy); cursor: pointer; text-decoration: none; }
+    .btn:hover { border-color: var(--c-navy); background: var(--c-stone); }
+    .btn--ink { background: var(--c-navy); color: var(--c-light); border-color: var(--c-navy); }
+    .btn--ink:hover { background: var(--disc-economia); border-color: var(--disc-economia); }
+
+    .status-banner { padding: 0.75rem 1rem; margin-bottom: 1rem; border-radius: 4px; background: #FFF6E3; border: 1px solid #D9B66D; color: #5E3F07; font-size: 0.88rem; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+    .status-banner:empty { display: none; }
+    .status-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.9rem; }
+    .count { font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700; color: var(--c-navy); margin: 0; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    .card { background: var(--c-paper); border: 1px solid var(--c-rule); border-top: 3px solid var(--c-teal-ink); border-radius: 4px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
+    .card--featured { border-top-color: var(--c-gold-ink); }
+    .card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--c-ink-muted); }
+    .disc-pill { display: inline-flex; padding: 0.16rem 0.52rem; border-radius: 3px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .disc-pill--economia { background: var(--disc-economia-soft); color: var(--disc-economia); }
+    .disc-pill--derecho { background: var(--disc-derecho-soft); color: var(--disc-derecho); }
+    .disc-pill--ciencia { background: var(--disc-ciencia-soft); color: var(--disc-ciencia); }
+    .disc-pill--educacion { background: var(--disc-educacion-soft); color: var(--disc-educacion); }
+    .disc-pill--maya { background: var(--disc-maya-soft); color: var(--disc-maya); }
+    .badge { display: inline-flex; padding: 0.14rem 0.5rem; border-radius: 999px; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; }
+    .badge--historic { background: var(--c-stone); color: var(--c-ink-muted); }
+    .badge--recent { background: var(--disc-maya); color: var(--c-light); }
+    .card h2 { font-size: 1.08rem; line-height: 1.3; color: var(--c-navy); margin: 0; overflow-wrap: anywhere; }
+    .card__author { font-size: 0.82rem; font-weight: 700; color: var(--c-gold-ink); margin: 0; }
+    .card__excerpt { font-size: 0.88rem; color: var(--c-ink-muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.32rem; }
+    .tags span { font-size: 0.73rem; padding: 0.14rem 0.5rem; border-radius: 999px; background: var(--c-ivory); border: 1px solid var(--c-rule); color: var(--c-ink-muted); }
+    .card__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--c-stone); font-size: 0.84rem; font-weight: 700; }
+    .empty-state { grid-column: 1 / -1; background: var(--c-paper); border: 1.5px dashed var(--c-rule-strong); border-radius: 4px; padding: 2rem 1.25rem; text-align: center; }
+
+    .editorial { margin-top: 1.75rem; background: var(--c-paper); border: 1px solid var(--c-rule); border-radius: 4px; padding: 0.9rem 1.15rem; font-size: 0.9rem; }
+    .editorial summary { font-weight: 700; cursor: pointer; color: var(--c-navy); }
+    .editorial p { margin: 0.65rem 0 0; color: var(--c-ink-muted); }
+
+    .site-footer { background: var(--c-navy-deep); color: var(--c-light-muted); border-top: 3px solid var(--c-gold); padding-block: 1.5rem; font-size: 0.84rem; }
+    .site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1.25rem; }
+    .site-footer a { color: var(--c-teal); }
+
+    /* Modo embebido ?modo=recientes (contrato iframe preservado) */
+    body.recent { background: var(--c-ivory); min-height: 100vh; }
+    body.recent .masthead, body.recent .lib-hero, body.recent #collections-wrap, body.recent .filters, body.recent .status-row, body.recent #editorial, body.recent .site-footer { display: none; }
+    body.recent main { padding-block: 0.6rem; }
+    body.recent .container { padding-inline: 0.6rem; }
+    body.recent .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.recent .tags { display: none; }
+
+    @media (max-width: 1024px) {
+      .filters { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .brand small { display: none; }
+      .filters, .grid, body.recent .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-catalogo">Saltar al catálogo</a>
+
+  <header class="masthead">
+    <div class="container masthead__inner">
+      <a class="brand" href="https://edwinalbertocastillo.blogspot.com/">
+        <strong>EACL<span>epe</span></strong>
+        <small>Biblioteca Académica y Editorial</small>
+      </a>
+      <nav class="top-nav" aria-label="Navegación del portal">
+        <a href="https://edwinalbertocastillo.blogspot.com/">Inicio</a>
+        <a href="https://edwinalbertocastillo.blogspot.com/#revista">Revista</a>
+        <a href="https://edwinalbertocastillo.blogspot.com/#inteligencia">Observatorios</a>
+        <a href="https://edwinalbertocastillo.blogspot.com/#campus-territorio">Campus y Territorio</a>
+        <a href="https://edwinalbertocastillo.blogspot.com/#cultura">Cultura Maya</a>
+        <a href="./" aria-current="page">Biblioteca</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="lib-hero surface-dark">
+    <div class="container">
+      <a class="lib-hero__back" href="https://edwinalbertocastillo.blogspot.com/">← Volver al Portal EACLepe</a>
+      <span class="eyebrow">Patrimonio Intelectual Digital</span>
+      <h1>Biblioteca Académica y Editorial</h1>
+      <p>Publicaciones actuales, materiales docentes y archivo histórico EACLepe sincronizados desde el catálogo vigente.</p>
+    </div>
+  </section>
+
+  <main id="contenido-catalogo">
+    <div class="container">
+      <section id="collections-wrap" aria-labelledby="collections-title">
+        <h2 id="collections-title" class="collections-title">Colecciones temáticas</h2>
+        <nav id="collections" class="collections" aria-label="Filtrar por colección temática"></nav>
+      </section>
+
+      <section class="filters" aria-label="Filtros del catálogo">
+        <div class="field">
+          <label for="q">Buscar título, tema o etiqueta</label>
+          <input id="q" type="search" placeholder="Ej. cosmovisión, desarrollo, Quetzaltenango">
+        </div>
+        <div class="field">
+          <label for="area">Área</label>
+          <select id="area"><option value="">Todas las áreas</option></select>
+        </div>
+        <div class="field">
+          <label for="year">Año</label>
+          <select id="year"><option value="">Todos los años</option></select>
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo</label>
+          <select id="tipo">
+            <option value="">Todos</option>
+            <option value="Entrada">Entrada</option>
+            <option value="Página">Página</option>
+          </select>
+        </div>
+        <button id="reset" class="btn" type="button">Restablecer</button>
+      </section>
+
+      <div id="sync-status" class="status-banner" role="status" aria-live="polite"></div>
+
+      <div class="status-row">
+        <p id="count" class="count" role="status" aria-live="polite">Consultando catálogo dinámico…</p>
+        <a href="https://edwinalbertocastillo.blogspot.com/search" style="font-size:0.86rem;font-weight:700;">Archivo original y estadísticas en Blogger ↗</a>
+      </div>
+
+      <div id="cards" class="grid" aria-live="polite"></div>
+
+      <details id="editorial" class="editorial">
+        <summary>Criterios editoriales, autoría y procedencia</summary>
+        <p>Esta biblioteca consulta directamente el catálogo dinámico vigente (<code>catalogo.json</code>) sin mezclar automáticamente registros retirados del archivo histórico. Las categorías son editoriales; la autoría se muestra en ficha únicamente cuando consta documentalmente y se verifica en cada publicación original en Blogger. Las fichas no atribuyen automáticamente al titular los materiales de terceros ni generan resúmenes ficticios.</p>
+      </details>
+
+      <noscript>
+        <p>Activa JavaScript para utilizar los filtros interactivos o consulta directamente el <a href="https://edwinalbertocastillo.blogspot.com/search">archivo original en Blogger</a>.</p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>EACLepe · Conservación y divulgación del conocimiento · Quetzaltenango, Guatemala</span>
+      <span><a href="https://edwinalbertocastillo.blogspot.com/">← Portal EACLepe</a> · <a href="https://edwinalbertocastillo.blogspot.com/search">Archivo Blogger</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Extractos y autorías estrictamente verificados documentalmente
+    const DESCRIPTIONS = {
+      'EACL-post-386491478761911795': 'Analiza la inseguridad y la violencia en Quetzaltenango como fenómenos multicausales, considerando dimensiones psicológicas, biológicas, económicas, sociales y culturales.',
+      'EACL-post-5625533042350149363': 'Examina la crisis económica estadounidense a partir de los fundamentos clásicos, neoclásicos, monetaristas y keynesianos.',
+      'EACL-post-5686127501918019315': 'Explora el significado del Sol, los rumbos cardinales y la cruz cósmica en la concepción maya del espacio y el tiempo.',
+      'EACL-post-7778930089453720139': 'Examina la participación de los centros universitarios en la reforma y en los órganos de decisión de la Universidad de San Carlos de Guatemala.',
+      'EACL-post-8600473092252185668': 'Compara la medición de la prosperidad mediante producción, ingreso por habitante y desarrollo humano, con especial atención a Guatemala.'
+    };
+    const AUTHORS = {
+      'EACL-post-386491478761911795': 'Edwin Alberto Castillo Lepe',
+      'EACL-post-5625533042350149363': 'Edwin Alberto Castillo Lepe',
+      'EACL-post-5686127501918019315': 'Edwin Alberto Castillo Lepe',
+      'EACL-post-7778930089453720139': 'Edwin Alberto Castillo Lepe'
+    };
+
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const recent = params.get('modo') === 'recientes';
+    if (recent) document.body.classList.add('recent');
+
+    const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const areasOf = x => (Array.isArray(x.areas) && x.areas.length) ? x.areas : [x.area || 'Pendiente de clasificación'];
+    const discOf = area => {
+      const a = norm(area);
+      if (a.includes('econom')) return 'economia';
+      if (a.includes('derecho') || a.includes('politica')) return 'derecho';
+      if (a.includes('maya') || a.includes('cosmovision')) return 'maya';
+      if (a.includes('educacion') || a.includes('recurso')) return 'educacion';
+      return 'ciencia';
+    };
+    const el = (tag, cls, txt) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt !== undefined && txt !== null) n.textContent = txt;
+      return n;
+    };
+
+    let data = [];
+
+    function sortCatalog(list) {
+      return list.slice().sort((a, b) => {
+        const da = String(a.fecha || ''), db = String(b.fecha || '');
+        if (db !== da) return db.localeCompare(da);
+        return String(b.id || '').localeCompare(String(a.id || ''));
+      });
+    }
+
+    function initSelects() {
+      const areas = Array.from(new Set(data.flatMap(areasOf))).sort((a, b) => a.localeCompare(b, 'es'));
+      const years = Array.from(new Set(data.map(x => String(x.fecha || '').slice(0, 4)).filter(Boolean))).sort().reverse();
+      $('area').replaceChildren(new Option('Todas las áreas', ''));
+      for (const a of areas) $('area').append(new Option(a, a));
+      $('year').replaceChildren(new Option('Todos los años', ''));
+      for (const y of years) $('year').append(new Option(y, y));
+    }
+
+    function renderCollections() {
+      const nav = $('collections');
+      const active = $('area').value;
+      const areas = Array.from(new Set(data.flatMap(areasOf))).sort((a, b) => a.localeCompare(b, 'es'));
+      nav.replaceChildren();
+
+      const all = el('button');
+      all.type = 'button';
+      all.setAttribute('aria-pressed', String(active === ''));
+      all.append(el('strong', '', 'Todas las colecciones'), el('small', '', data.length + ' documentos'));
+      all.addEventListener('click', () => { $('area').value = ''; render(); });
+      nav.append(all);
+
+      for (const area of areas) {
+        const cnt = data.filter(x => areasOf(x).includes(area)).length;
+        const b = el('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(active === area));
+        b.append(el('strong', '', area), el('small', '', cnt + (cnt === 1 ? ' documento' : ' documentos')));
+        b.addEventListener('click', () => { $('area').value = area; render(); });
+        nav.append(b);
+      }
+    }
+
+    function resetFilters() {
+      for (const id of ['q', 'area', 'year', 'tipo']) $(id).value = '';
+      render();
+    }
+
+    function render() {
+      const a = $('area').value, y = $('year').value, t = $('tipo').value, q = norm($('q').value.trim());
+      renderCollections();
+
+      let result = data.filter(x => {
+        const xa = areasOf(x);
+        if (a && !xa.includes(a)) return false;
+        if (y && !String(x.fecha || '').startsWith(y)) return false;
+        if (t && x.tipo !== t) return false;
+        if (q) {
+          const hay = norm(x.titulo + ' ' + xa.join(' ') + ' ' + (x.etiquetas || []).join(' ') + ' ' + (DESCRIPTIONS[x.id] || '') + ' ' + (AUTHORS[x.id] || ''));
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (recent) result = result.filter(x => x.tipo === 'Entrada').slice(0, 3);
+      $('count').textContent = result.length + ' de ' + data.length + ' documentos';
+
+      const grid = $('cards');
+      grid.replaceChildren();
+
+      if (result.length === 0) {
+        const empty = el('div', 'empty-state');
+        empty.append(
+          el('h3', '', 'No se encontraron documentos con estos filtros'),
+          el('p', '', 'Prueba ajustar la búsqueda o restablecer los filtros activos.')
+        );
+        const btn = el('button', 'btn btn--ink', 'Restablecer filtros');
+        btn.type = 'button';
+        btn.addEventListener('click', resetFilters);
+        empty.append(btn);
+        grid.append(empty);
+        return;
+      }
+
+      for (const x of result) {
+        const yr = parseInt(String(x.fecha || '').slice(0, 4), 10);
+        const isNew = !Number.isNaN(yr) && yr >= 2025;
+        const card = el('article', 'card' + (DESCRIPTIONS[x.id] ? ' card--featured' : ''));
+        const meta = el('div', 'card__meta');
+        meta.append(
+          el('span', 'disc-pill disc-pill--' + discOf(x.area), x.area || 'Sin área'),
+          el('span', isNew ? 'badge badge--recent' : 'badge badge--historic', isNew ? 'Reciente' : 'Archivo histórico'),
+          el('span', '', (x.fecha || '') + ' · ' + (x.tipo || ''))
+        );
+        card.append(meta, el('h2', '', x.titulo));
+
+        if (AUTHORS[x.id]) card.append(el('p', 'card__author', AUTHORS[x.id]));
+        if (DESCRIPTIONS[x.id]) card.append(el('p', 'card__excerpt', DESCRIPTIONS[x.id]));
+        if (Array.isArray(x.etiquetas) && x.etiquetas.length) {
+          const tags = el('div', 'tags');
+          for (const tag of x.etiquetas.slice(0, 5)) tags.append(el('span', '', tag));
+          card.append(tags);
+        }
+
+        const actions = el('div', 'card__actions');
+        const link = el('a', '', 'Consultar documento original →');
+        link.href = x.url;
+        if (recent) link.target = '_top'; else link.rel = 'noopener noreferrer';
+        actions.append(link);
+
+        if (x.fuente_relacionada) {
+          const ext = el('a', '', 'Fuente externa registrada ↗');
+          ext.href = x.fuente_relacionada;
+          ext.rel = 'noopener noreferrer';
+          actions.append(ext);
+        }
+        card.append(actions);
+        grid.append(card);
+      }
+    }
+
+    function showUnavailableNotice() {
+      const box = $('sync-status');
+      box.replaceChildren();
+      const msg = el('span', '', 'No se pudo cargar el catálogo dinámico vigente (catalogo.json). Por integridad documental, no se mezclan ni restauran automáticamente documentos retirados.');
+      const fallbackLink = el('a', 'btn', 'Consultar archivo vivo en Blogger ↗');
+      fallbackLink.href = 'https://edwinalbertocastillo.blogspot.com/search';
+      fallbackLink.rel = 'noopener noreferrer';
+      box.append(msg, fallbackLink);
+      $('count').textContent = 'Catálogo dinámico temporalmente no disponible';
+      $('cards').replaceChildren();
+    }
+
+    async function start() {
+      for (const id of ['q', 'area', 'year', 'tipo']) $(id).addEventListener('input', render);
+      $('reset').addEventListener('click', resetFilters);
+
+      try {
+        const res = await fetch('./catalogo.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const parsed = await res.json();
+        if (!Array.isArray(parsed)) throw new Error('Formato inválido');
+        data = sortCatalog(parsed);
+        initSelects();
+        const reqArea = params.get('area');
+        if (reqArea && Array.from($('area').options).some(o => o.value === reqArea)) $('area').value = reqArea;
+        if (params.get('q')) $('q').value = params.get('q');
+        const reqTipo = params.get('tipo');
+        if (reqTipo && Array.from($('tipo').options).some(o => o.value === reqTipo)) $('tipo').value = reqTipo;
+        render();
+      } catch (_err) {
+        // Sin resurrección automática de publicaciones retiradas: informa disponibilidad y enlaza al archivo vivo
+        showUnavailableNotice();
+      }
+    }
+
+    start();
+  })();
+  </script>
+</body>
+</html>

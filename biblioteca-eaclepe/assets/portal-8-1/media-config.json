@@ -1,0 +1,35 @@
+{
+  "version": "8.1-propuesta-d",
+  "descripcion": "Registro centralizado de imágenes provisionales generadas por IA para EACLepe Portal Premium 8.1. Reemplace cada ruta por su fotografía original autorizada cuando esté disponible.",
+  "base_url_github_pages": "https://carele81-rgb.github.io/eaclepe-aplicaciones/biblioteca-eaclepe/assets/portal-8-1/",
+  "imagenes_provisionales_ia": {
+    "hero_quetzaltenango": {
+      "archivo": "hero-quetzaltenango.jpg",
+      "origen": "Imagen ilustrativa provisional generada por IA (Propuesta C/D)",
+      "uso": "Portada principal (Hero 60/40)",
+      "reemplazo_recomendado": "Fotografía propia de Edwin Alberto Castillo Lepe de Quetzaltenango / Volcán Santa María o licencia verificada."
+    },
+    "biblioteca_editorial": {
+      "archivo": "biblioteca-editorial.jpg",
+      "origen": "Imagen ilustrativa provisional generada por IA (Propuesta C/D)",
+      "uso": "Revista Digital (artículo destacado en portada)",
+      "reemplazo_recomendado": "Fotografía propia del acervo académico o dominio público documentado."
+    },
+    "territorio_altiplano": {
+      "archivo": "territorio-altiplano.jpg",
+      "origen": "Imagen ilustrativa provisional generada por IA (Propuesta C/D)",
+      "uso": "Campus e Investigación Territorial",
+      "reemplazo_recomendado": "Fotografía de campo propia o cartografía oficial con atribución (IGN/MAGA)."
+    },
+    "cultura_maya_intro": {
+      "archivo": "cultura-maya-kiche.jpg",
+      "origen": "Imagen ilustrativa provisional generada por IA (Propuesta C/D)",
+      "uso": "Introducción artística de sala cultural (NO sustituye los gráficos originales de Cruz ni Reloj)",
+      "reemplazo_recomendado": "Fotografía documental autorizada con consentimiento comunitario/institucional."
+    }
+  },
+  "recursos_culturales_originales_conservados": {
+    "cruz_cosmica_maya": "https://carele81-rgb.github.io/eaclepe-aplicaciones/cruz-cosmica-maya/assets/images/glifos-3d-preview.png",
+    "reloj_ancestral_maya": "https://carele81-rgb.github.io/eaclepe-aplicaciones/reloj-maya/assets/images/cholqij_bg.jpg"
+  }
+}
