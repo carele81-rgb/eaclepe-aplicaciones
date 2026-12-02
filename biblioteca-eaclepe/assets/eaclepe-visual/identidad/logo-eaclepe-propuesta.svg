@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 84" role="img" aria-label="Propuesta de logotipo institucional EACLepe Portal de Conocimiento">
+  <rect width="360" height="84" rx="10" fill="#0F1D2B"/>
+  <rect x="14" y="14" width="56" height="56" rx="10" fill="#09131D" stroke="#D4AF67" stroke-width="2"/>
+  <path d="M26 52 L42 28 L58 52 Z" fill="none" stroke="#D4AF67" stroke-width="2.2"/>
+  <circle cx="42" cy="45" r="4" fill="#56BAC5"/>
+  <text x="86" y="43" fill="#D4AF67" font-family="Georgia,serif" font-size="30" font-weight="700">EACLepe</text>
+  <text x="86" y="62" fill="#C4D2DE" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PORTAL DE CONOCIMIENTO</text>
+</svg>

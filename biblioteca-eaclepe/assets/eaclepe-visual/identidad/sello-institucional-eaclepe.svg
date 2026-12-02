@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Sello gráfico institucional EACLepe Quetzaltenango">
+  <circle cx="90" cy="90" r="84" fill="#0F1D2B" stroke="#D4AF67" stroke-width="3"/>
+  <circle cx="90" cy="90" r="74" fill="none" stroke="#D4AF67" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="90" y="76" text-anchor="middle" fill="#D4AF67" font-family="Georgia,serif" font-size="28" font-weight="700">EACLepe</text>
+  <line x1="42" y1="88" x2="138" y2="88" stroke="#D4AF67" stroke-width="1.2"/>
+  <text x="90" y="108" text-anchor="middle" fill="#F3EFE6" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.6">QUETZALTENANGO</text>
+  <text x="90" y="124" text-anchor="middle" fill="#56BAC5" font-family="Arial,sans-serif" font-size="9" letter-spacing="1.2">GUATEMALA</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Educación e investigación — Ilustración editorial institucional EACLepe">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C1A30"/>
+      <stop offset="100%" stop-color="#1A365D"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#g)"/>
+  <rect x="28" y="28" width="904" height="484" rx="12" fill="none" stroke="#D4AF67" stroke-opacity="0.4" stroke-width="1.5"/>
+  <g opacity="0.22" stroke="#D4AF67" fill="none" stroke-width="2"><rect x="630" y="210" width="110" height="150" rx="6"/><rect x="750" y="210" width="110" height="150" rx="6"/><line x1="652" y1="250" x2="718" y2="250"/><line x1="652" y1="280" x2="718" y2="280"/><line x1="772" y1="250" x2="838" y2="250"/><line x1="772" y1="280" x2="838" y2="280"/></g>
+  <rect x="64" y="96" width="84" height="4" fill="#D4AF67"/>
+  <text x="64" y="136" fill="#D4AF67" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">CAMPUS UNIVERSITARIO · EDUCACIÓN E INVESTIGACIÓN</text>
+  <text x="64" y="206" fill="#FFFFFF" font-family="Georgia,serif" font-size="44" font-weight="700">Educación e investigación</text>
+  <text x="64" y="256" fill="#D7E3EC" font-family="Arial,sans-serif" font-size="20">Cátedra universitaria latinoamericana, docencia y metodología</text>
+  <text x="64" y="470" fill="#D4AF67" font-family="Georgia,serif" font-size="20" font-weight="700">EACLepe</text>
+  <text x="166" y="470" fill="#B8C8D6" font-family="Arial,sans-serif" font-size="15">Ilustración editorial institucional · Quetzaltenango, Guatemala</text>
+</svg>

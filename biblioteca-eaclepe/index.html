@@ -6,6 +6,11 @@
   <meta name="color-scheme" content="light only">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230F1D2B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23D4AF67'%3EE%3C/text%3E%3C/svg%3E">
   <title>Biblioteca Académica y Editorial — EACLepe</title>
+  <link rel="icon" type="image/svg+xml" href="assets/eaclepe-visual/identidad/favicon-eaclepe.svg"/>
+  <meta property="og:site_name" content="EACLepe Portal de Conocimiento"/>
+  <meta property="og:title" content="Biblioteca Académica y Editorial — EACLepe"/>
+  <meta property="og:image" content="https://carele81-rgb.github.io/eaclepe-aplicaciones/biblioteca-eaclepe/assets/eaclepe-visual/identidad/og-eaclepe.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <meta name="description" content="Catálogo dinámico de la Biblioteca Académica y Editorial EACLepe. Publicaciones, materiales docentes y patrimonio intelectual digital.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,6 +146,11 @@
       .brand small { display: none; }
       .filters, .grid, body.recent .grid { grid-template-columns: 1fr; }
     }
+    .areas-nav-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;padding:12px 14px;background:#fff;border:1px solid #d8d3c8;border-radius:10px}
+    .areas-nav-strip span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#455666;margin-right:4px}
+    .areas-nav-strip a{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:600;color:#0f1d2b;background:#f7f4ee;border:1px solid #d8d3c8;text-decoration:none}
+    .areas-nav-strip a:hover{background:#0f1d2b;color:#d4af67;border-color:#0f1d2b}
+    body.recent .areas-nav-strip{display:none!important}
   </style>
 </head>
 <body>
@@ -155,8 +165,9 @@
       <nav class="top-nav" aria-label="Navegación del portal">
         <a href="https://edwinalbertocastillo.blogspot.com/">Inicio</a>
         <a href="https://edwinalbertocastillo.blogspot.com/#revista">Revista</a>
-        <a href="https://edwinalbertocastillo.blogspot.com/#inteligencia">Observatorios</a>
-        <a href="https://edwinalbertocastillo.blogspot.com/#campus-territorio">Campus y Territorio</a>
+        <a href="https://edwinalbertocastillo.blogspot.com/#observatorios">Observatorios</a>
+        <a href="https://edwinalbertocastillo.blogspot.com/#campus">Campus</a>
+        <a href="https://edwinalbertocastillo.blogspot.com/#investigacion">Territorio</a>
         <a href="https://edwinalbertocastillo.blogspot.com/#cultura">Cultura Maya</a>
         <a href="./" aria-current="page">Biblioteca</a>
       </nav>
@@ -175,7 +186,17 @@
   <main id="contenido-catalogo">
     <div class="container">
       <section id="collections-wrap" aria-labelledby="collections-title">
-        <h2 id="collections-title" class="collections-title">Colecciones temáticas</h2>
+            <nav class="areas-nav-strip" aria-label="Páginas temáticas y secciones">
+      <span>Páginas temáticas:</span>
+      <a href="areas/economia-y-desarrollo.html">Economía y desarrollo</a>
+      <a href="areas/politica-derecho-y-sociedad.html">Política, derecho y sociedad</a>
+      <a href="areas/ciencia-y-pensamiento.html">Ciencia y pensamiento</a>
+      <a href="areas/educacion-e-investigacion.html">Educación e investigación</a>
+      <a href="areas/patrimonio-cultural-maya.html">Patrimonio cultural maya</a>
+      <a href="secciones/revista-digital.html">Revista Digital</a>
+      <a href="secciones/archivo-historico.html">Archivo histórico</a>
+    </nav>
+    <h2 id="collections-title" class="collections-title">Colecciones temáticas</h2>
         <nav id="collections" class="collections" aria-label="Filtrar por colección temática"></nav>
       </section>
 

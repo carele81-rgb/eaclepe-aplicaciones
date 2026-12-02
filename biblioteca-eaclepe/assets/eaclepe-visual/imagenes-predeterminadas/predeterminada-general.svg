@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Publicación EACLepe — Ilustración editorial institucional EACLepe">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09131D"/>
+      <stop offset="100%" stop-color="#162B3E"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#g)"/>
+  <rect x="28" y="28" width="904" height="484" rx="12" fill="none" stroke="#D4AF67" stroke-opacity="0.4" stroke-width="1.5"/>
+  <g opacity="0.2" stroke="#D4AF67" fill="none" stroke-width="2"><path d="M580 420 L710 260 L790 340 L840 285 L910 420 Z"/></g>
+  <rect x="64" y="96" width="84" height="4" fill="#D4AF67"/>
+  <text x="64" y="136" fill="#D4AF67" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">BIBLIOTECA ACADÉMICA Y EDITORIAL</text>
+  <text x="64" y="206" fill="#FFFFFF" font-family="Georgia,serif" font-size="44" font-weight="700">Publicación EACLepe</text>
+  <text x="64" y="256" fill="#D7E3EC" font-family="Arial,sans-serif" font-size="20">Acervo documental sincronizado desde Blogger</text>
+  <text x="64" y="470" fill="#D4AF67" font-family="Georgia,serif" font-size="20" font-weight="700">EACLepe</text>
+  <text x="166" y="470" fill="#B8C8D6" font-family="Arial,sans-serif" font-size="15">Ilustración editorial institucional · Quetzaltenango, Guatemala</text>
+</svg>
